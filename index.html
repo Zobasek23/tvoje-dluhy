@@ -266,6 +266,18 @@ footer{border-top:1px solid var(--line);padding:24px 0 38px;color:var(--muted);f
 }
 .muj-web{margin-top:18px;padding:16px 18px;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface)}
 .muj-web p{margin:0 0 10px}
+.feedback-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:26px}
+.feedback-card h2{margin-bottom:8px}
+.feedback-card .lead{color:var(--muted);margin:0;max-width:38rem}
+.feedback-options{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:8px}
+.feedback-option{display:flex;align-items:center;justify-content:center;gap:8px;min-height:52px;margin:0;padding:12px;border:1px solid var(--line);border-radius:14px;background:#0a1410;cursor:pointer;text-align:center}
+.feedback-option:has(input:checked){border:2px solid var(--accent);background:var(--deep);padding:11px}
+.feedback-option input{width:auto;min-height:0;margin:0;accent-color:var(--accent)}
+.feedback-status{min-height:1.55em;margin:13px 0 0;color:var(--muted);font-weight:600}
+.feedback-status.ok{color:var(--accent)}
+.feedback-status.err{color:var(--red)}
+.feedback-honeypot{position:absolute!important;left:-10000px!important;width:1px!important;height:1px!important;opacity:0!important;pointer-events:none!important}
+@media (max-width:640px){.feedback-card{padding:19px}.feedback-options{grid-template-columns:1fr}.feedback-card .btn{width:100%}}
 </style>
 <style>
 /* Mobilní optimalizace */
@@ -310,6 +322,7 @@ img,svg,video{max-width:100%}
       <a href="#kde-hledat">Kde hledat dluhy</a>
       <a href="#pomoc">Pomoc zdarma</a>
       <a href="#pro-poradny">Pro poradny</a>
+      <a href="#zpetna-vazba">Zpětná vazba</a>
       <a href="#autor">Autor</a>
     </nav>
   </div>
@@ -749,6 +762,31 @@ img,svg,video{max-width:100%}
     </div>
   </section>
 
+  <section id="zpetna-vazba" aria-label="Zpětná vazba">
+    <div class="wrap">
+      <form class="feedback-card" id="feedbackForm" novalidate>
+        <h2>Pomohl ti Klidník?</h2>
+        <p class="lead">Napiš mi to normálně. Podle toho ho vylepším. Jméno sem psát nemusíš a odpověď se nikde veřejně neukáže.</p>
+        <fieldset style="border:0;margin:18px 0 0;padding:0">
+          <legend style="font-weight:700;font-size:.93rem;padding:0">Pomohlo ti to?</legend>
+          <div class="feedback-options">
+            <label class="feedback-option"><input type="radio" name="feedbackHelp" value="Ano"> Ano</label>
+            <label class="feedback-option"><input type="radio" name="feedbackHelp" value="Částečně"> Částečně</label>
+            <label class="feedback-option"><input type="radio" name="feedbackHelp" value="Ne"> Ne</label>
+          </div>
+        </fieldset>
+        <label for="feedbackText">Co chybí nebo co bylo nejasné? <span class="opt">(nepovinné)</span></label>
+        <textarea id="feedbackText" rows="4" maxlength="600" placeholder="Např. Nevěděl jsem, kam kliknout po nahrání PDF."></textarea>
+        <p class="privacy"><strong>Prosím nepiš sem</strong> rodné číslo, číslo účtu, hesla ani podrobnosti o svých dluzích. Stačí, co na stránce fungovalo a co ne.</p>
+        <input class="feedback-honeypot" id="feedbackWebsite" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <div class="form-actions">
+          <button class="btn btn-primary" id="feedbackSubmit" type="submit">Odeslat zpětnou vazbu</button>
+        </div>
+        <p class="feedback-status" id="feedbackStatus" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
+
   <section id="autor" aria-label="Autor">
     <div class="wrap">
       <div class="author">
@@ -768,7 +806,7 @@ img,svg,video{max-width:100%}
   <div class="wrap">
     <p><strong>Klidník</strong> — Dluhy pohromadě. Další krok jasně. Stránka je pořád ve výstavbě a může se splést. Není to právní ani finanční poradenství. Částky a termíny si ověř u věřitele nebo exekutora.</p>
     <p>Naposledy aktualizováno <time datetime="2026-12-30">30. 12. 2026</time>.</p>
-    <p><strong>Soukromí:</strong> GoatCounter mi anonymně počítá návštěvy stránky. Seznam dluhů ani PDF se nikam neposílají.</p>
+    <p><strong>Soukromí:</strong> GoatCounter mi anonymně počítá návštěvy stránky. Seznam dluhů ani PDF se nikam neposílají. U zpětné vazby se ukládá jen vybraná odpověď, text a čas odeslání do databáze Supabase; jméno se nesbírá a odpověď se veřejně neukazuje.</p>
     <p>— zobasek</p>
   </div>
 </footer>
@@ -2705,6 +2743,44 @@ img,svg,video{max-width:100%}
   });
 
   render();
+})();
+</script>
+<script>
+(function(){
+'use strict';
+var form=document.getElementById('feedbackForm');
+if(!form)return;
+var URL='https://giijkvltxhytqowgymsw.supabase.co';
+var KEY='sb_publishable_MODxn7ydzGo1SzZom6egxg_ZDgp0hlk';
+var started=Date.now();
+form.addEventListener('submit',function(e){
+ e.preventDefault();
+ var choice=form.querySelector('input[name="feedbackHelp"]:checked');
+ var text=document.getElementById('feedbackText').value.trim();
+ var hp=document.getElementById('feedbackWebsite').value;
+ var st=document.getElementById('feedbackStatus');
+ var btn=document.getElementById('feedbackSubmit');
+ function fail(msg){st.textContent=msg;st.className='feedback-status err';}
+ if(hp){fail('Zpětnou vazbu se nepodařilo odeslat.');return;}
+ if(Date.now()-started<3000){fail('Počkej prosím pár vteřin a zkus to znovu.');return;}
+ if(!choice){fail('Vyber prosím Ano, Částečně, nebo Ne.');return;}
+ if(text.length>600){fail('Text může mít nejvýš 600 znaků.');return;}
+ if(/(https?:\/\/|www\.|[^\s@]+@[^\s@]+\.[^\s@]+)/i.test(text)){fail('Do zpětné vazby prosím nepiš odkazy ani e-mail.');return;}
+ if(/\b\d{6}\s*\/\s*\d{3,4}\b/.test(text)||/\b(?:\d[\s-]?){9,}\d\b/.test(text)||/\bCZ\d{2}(?:\s?\d{4}){5}\b/i.test(text)){fail('Vypadá to jako rodné číslo nebo číslo účtu. To sem prosím nepiš, smaž to a odešli znovu.');return;}
+ try{var last=Number(localStorage.getItem('klidnik-feedback:last')||0);if(Date.now()-last<60000){fail('Další zpětnou vazbu můžeš poslat za minutu.');return;}}catch(err){}
+ btn.disabled=true;st.textContent='Posílám…';st.className='feedback-status';
+ var message='[KLIDNIK] Pomohlo ti to? '+choice.value+(text?'\nCo chybí nebo co bylo nejasné? '+text:'');
+ fetch(URL+'/rest/v1/comments',{method:'POST',
+  headers:{apikey:KEY,Authorization:'Bearer '+KEY,'Content-Type':'application/json',Prefer:'return=minimal'},
+  body:JSON.stringify({name:'Klidník zpětná vazba',message:message,approved:false})})
+ .then(function(r){if(!r.ok)throw new Error(r.status);
+  try{localStorage.setItem('klidnik-feedback:last',String(Date.now()));}catch(err){}
+  form.reset();started=Date.now();
+  st.textContent='Díky. Zpětná vazba je uložená a přečtu si ji v administraci.';
+  st.className='feedback-status ok';})
+ .catch(function(){fail('Zpětnou vazbu se nepodařilo uložit. Zkus to prosím později, nebo mi napiš na zobasek23@gmail.com.');})
+ .finally(function(){btn.disabled=false;});
+});
 })();
 </script>
 <script data-goatcounter="https://zobasek.goatcounter.com/count"
