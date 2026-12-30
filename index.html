@@ -266,6 +266,37 @@ footer{border-top:1px solid var(--line);padding:24px 0 38px;color:var(--muted);f
 .muj-web{margin-top:18px;padding:16px 18px;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface)}
 .muj-web p{margin:0 0 10px}
 </style>
+<style>
+/* Mobilní optimalizace */
+html,body{overflow-x:clip}
+img,svg,video{max-width:100%}
+@media (max-width:900px){
+  nav{display:flex;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;max-width:100%}
+  nav::-webkit-scrollbar{display:none}
+  nav a{min-height:44px;display:inline-flex;align-items:center;white-space:nowrap}
+  .top-in{flex-wrap:wrap;padding-top:6px;padding-bottom:6px}
+}
+@media (max-width:640px){
+  .wrap{padding-left:16px;padding-right:16px}
+  input,select,textarea{font-size:16px;min-height:52px}
+  button,.btn,.chip,.debt-actions .btn,.form-actions .btn{min-height:52px}
+  .cta-row .btn{flex:1 1 150px}
+  .hero{padding-top:28px}
+  h1{font-size:2.45rem}
+  .summary,.card,.next,.help,.author{padding:19px}
+  .stats{grid-template-columns:1fr 1fr}
+  .debt-actions{display:grid;grid-template-columns:1fr}
+  .filters .chip{flex:1 1 auto}
+  .list-row,.result-fields{grid-template-columns:1fr}
+  table{display:block;max-width:100%;overflow-x:auto}
+  pre,.package-preview{max-width:100%;overflow-x:auto;overflow-wrap:anywhere}
+  .dropzone{padding:20px 14px}
+}
+@media (max-width:380px){
+  .stats{grid-template-columns:1fr}
+  h1{font-size:2.15rem}
+}
+</style>
 </head>
 <body>
 <header class="top" id="top">
