@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://zobasek23.github.io/tvoje-dluhy/sitemap.xml
