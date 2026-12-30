@@ -571,9 +571,9 @@ footer{border-top:1px solid var(--line);padding:24px 0 38px;color:var(--muted);f
         <p class="hint">Tady je všechno pohromadě: seznam dluhů, rozpočet, dopis a plán. Stáhni si to jako text, nebo jako stránku, kterou otevřeš a vytiskneš.</p>
         <pre class="package-preview" id="packagePreview"></pre>
         <div class="cta-row" style="margin-top:14px">
-          <button class="btn btn-primary" type="button" id="downloadPackageBtn">Stáhnout celý balíček (.txt)</button>
+          <button class="btn btn-primary" type="button" id="downloadPackageBtn">Stáhnout celý přehled (.txt)</button>
           <button class="btn" type="button" id="downloadPackageHtmlBtn">Stáhnout k tisku (.html)</button>
-          <button class="btn" type="button" id="copyPackageBtn">Zkopírovat balíček</button>
+          <button class="btn" type="button" id="copyPackageBtn">Zkopírovat přehled</button>
         </div>
         <p class="privacy">Přehled se skládá jen v tvém prohlížeči ze seznamu výše. Nikam se neposílá a nikde se neukládá. Když stránku zavřeš, stáhni si ho předem.</p>
         <p class="privacy">Pomohl ti Klidník, nebo v něm něco chybí? Napiš mi na <a href="mailto:zobasek23@gmail.com?subject=Klidn%C3%ADk%20%E2%80%94%20bal%C3%AD%C4%8Dek">zobasek23@gmail.com</a>. — zobasek</p>
@@ -2492,7 +2492,7 @@ footer{border-top:1px solid var(--line);padding:24px 0 38px;color:var(--muted);f
   function packageText(){
     var name=$("eName").value.trim(), city=$("eCity").value.trim(), phone=$("ePhone").value.trim();
     var lines=[];
-    lines.push("Klidník — balíček pro poradnu — "+fmtDate.format(new Date()));
+    lines.push("Klidník — přehled pro poradnu — "+fmtDate.format(new Date()));
     if(name) lines.push("Jméno: "+name);
     if(city) lines.push("Bydlím: "+city);
     if(phone) lines.push("Telefon: "+phone);
@@ -2602,22 +2602,22 @@ footer{border-top:1px solid var(--line);padding:24px 0 38px;color:var(--muted);f
   });
   $("downloadPackageBtn").addEventListener("click",function(){
     if(!debts.length){ toast("Nejdřív přidej aspoň jeden dluh."); return; }
-    downloadFile("balicek-pro-poradnu.txt",packageText(),"text/plain;charset=utf-8");
-    toast("Balíček stažen.");
+    downloadFile("prehled-pro-poradnu.txt",packageText(),"text/plain;charset=utf-8");
+    toast("Přehled stažen.");
   });
   $("downloadPackageHtmlBtn").addEventListener("click",function(){
     if(!debts.length){ toast("Nejdřív přidej aspoň jeden dluh."); return; }
     var html="<!doctype html>\n<html lang=\"cs\">\n<head>\n<meta charset=\"utf-8\">\n"
-      +"<title>Klidník — balíček pro poradnu</title>\n"
+      +"<title>Klidník — přehled pro poradnu</title>\n"
       +"<style>body{font-family:Arial,sans-serif;line-height:1.55;margin:32px;color:#111}"
       +"pre{white-space:pre-wrap;word-break:break-word;font:inherit}</style>\n</head>\n<body>\n"
-      +"<h1>Klidník — balíček pro poradnu</h1>\n<pre>"+esc(packageText())+"</pre>\n</body>\n</html>";
-    downloadFile("balicek-pro-poradnu.html",html,"text/html;charset=utf-8");
+      +"<h1>Klidník — přehled pro poradnu</h1>\n<pre>"+esc(packageText())+"</pre>\n</body>\n</html>";
+    downloadFile("prehled-pro-poradnu.html",html,"text/html;charset=utf-8");
     toast("Stažené. Otevři soubor a vytiskni ho z prohlížeče.");
   });
   $("copyPackageBtn").addEventListener("click",function(){
     if(!debts.length){ toast("Nejdřív přidej aspoň jeden dluh."); return; }
-    copyText(packageText(),"Balíček zkopírován.");
+    copyText(packageText(),"Přehled zkopírován.");
   });
 
   render();
