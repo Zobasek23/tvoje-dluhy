@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="dark">
 <link rel="icon" href="data:,">
 <title>Klidník — Dluhy pohromadě. Další krok jasně.</title>
-<meta name="description" content="Klidník — Dluhy pohromadě. Další krok jasně. Sepiš si dluhy na jedno místo, nebo nahraj PDF. Stránka z něj vytáhne částky a připraví e-mail do bezplatné dluhové poradny. Základ zdarma, balíček později za 99 Kč. — zobasek">
+<meta name="description" content="Klidník — Dluhy pohromadě. Další krok jasně. Sepiš si dluhy na jedno místo, nebo nahraj PDF. Stránka z něj vytáhne částky a připraví e-mail do bezplatné dluhové poradny. Zdarma. — zobasek">
 <meta name="author" content="zobasek">
 <style>
 :root{
@@ -190,14 +190,6 @@ footer{border-top:1px solid var(--line);padding:24px 0 38px;color:var(--muted);f
 .after-send ol{margin:0;padding-left:22px;color:var(--muted)}
 .after-send li{margin:8px 0}
 .after-send li strong{color:var(--ink)}
-.price-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px}
-.price-card.paid{border-color:#2c6b52;background:linear-gradient(160deg,#123527,#0a2017)}
-.price-card h3{margin:0 0 4px;font-size:1.25rem}
-.price{font-size:2.2rem;font-weight:800;letter-spacing:-.02em;margin:6px 0}
-.price small{font-size:.95rem;color:var(--muted);font-weight:600}
-.price-card ul{margin:12px 0 18px;padding-left:20px;color:var(--muted)}
-.price-card li{margin:7px 0}
-.price-card li strong{color:var(--ink)}
 .btn[disabled]{opacity:.55;cursor:not-allowed}
 .package-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}
 .package-grid .card h3{font-size:1.22rem}
@@ -217,7 +209,7 @@ footer{border-top:1px solid var(--line);padding:24px 0 38px;color:var(--muted);f
 @media print{
   header,nav,footer,.toast,.cta-row,button,.filters,.dropzone{display:none!important}
   body{background:#fff;color:#000}
-  .card,.price-card,.next,.help,.author,.summary{background:#fff;color:#000;border-color:#999}
+  .card,.next,.help,.author,.summary{background:#fff;color:#000;border-color:#999}
 }
 @media (max-width:900px){
   .package-grid{grid-template-columns:1fr}
@@ -237,6 +229,8 @@ footer{border-top:1px solid var(--line);padding:24px 0 38px;color:var(--muted);f
   .wrap{padding:0 16px}
   .card,.next,.help,.author{padding:19px}
 }
+.promo{margin-top:18px;padding:16px 18px;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface)}
+.promo p{margin:0 0 10px}
 </style>
 </head>
 <body>
@@ -246,7 +240,7 @@ footer{border-top:1px solid var(--line);padding:24px 0 38px;color:var(--muted);f
     <nav aria-label="Hlavní">
       <a href="#prehled">Seznam dluhů</a>
       <a href="#co-dal">E-mail do poradny</a>
-      <a href="#balicek">Balíček za 99 Kč</a>
+      <a href="#balicek">Přehled a plán</a>
       <a href="#kde-hledat">Kde hledat dluhy</a>
       <a href="#pomoc">Pomoc zdarma</a>
       <a href="#pro-poradny">Pro poradny</a>
@@ -264,7 +258,7 @@ footer{border-top:1px solid var(--line);padding:24px 0 38px;color:var(--muted);f
         <div class="intro">
           <p>Ahoj, jsem <strong>zobasek</strong>. Sám dluhy řeším, tak jsem si udělal Klidníka.</p>
           <p>Sepiš si sem, komu dlužíš a kolik. Nebo nahraj PDF, třeba dopis od exekutora nebo seznam exekucí. Stránka z něj vytáhne částky a udělá jeden seznam.</p>
-          <p>Hotový seznam pak můžeš poslat do bezplatné dluhové poradny. E-mail se připraví tady, odeslat ho musíš sám ze svojí schránky. <strong>Seznam, PDF i e-mail do poradny jsou zdarma.</strong> Balíček s dopisy, rozpočtem a plánem bude později za 99 Kč. Platba se připravuje, zatím ho můžeš použít bez placení.</p>
+          <p>Hotový seznam pak můžeš poslat do bezplatné dluhové poradny. E-mail se připraví tady, odeslat ho musíš sám ze svojí schránky. <strong>Seznam, PDF i e-mail do poradny jsou zdarma.</strong> Dole si k tomu můžeš zdarma poskládat přehled, dopis, rozpočet a plán.</p>
         </div>
         <div class="cta-row">
           <a class="btn btn-primary" href="#nahrat-pdf">Nahrát PDF</a>
@@ -273,6 +267,10 @@ footer{border-top:1px solid var(--line);padding:24px 0 38px;color:var(--muted);f
         </div>
         <div class="note-box">
           <p><strong>Předem říkám:</strong> nejsem právník ani poradna a tahle stránka není umělá inteligence, která by za tebe něco vyřídila. Je to obyčejný web: PDF přečte přímo ve tvém prohlížeči podle pevných pravidel, nikam ho neposílá. Všechny dluhy za tebe nenajde, takové místo neexistuje. Částky si vždy ověř u věřitele nebo exekutora.</p>
+        </div>
+        <div class="promo">
+          <p><strong>Jsem Zbyněk.</strong> Svůj příběh píšu na Přehled mého života.</p>
+          <a class="btn" href="https://zobasek23.github.io/prehled-meho-zivota/">Přečíst můj příběh</a>
         </div>
       </div>
       <aside class="summary" aria-label="Souhrn seznamu">
@@ -502,26 +500,10 @@ footer{border-top:1px solid var(--line);padding:24px 0 38px;color:var(--muted);f
     </div>
   </section>
 
-  <section id="balicek" aria-label="Balíček za 99 Kč">
+  <section id="balicek" aria-label="Přehled a plán zdarma">
     <div class="wrap">
-      <h2>Balíček za 99 Kč</h2>
-      <p class="section-lead">Když chceš mít všechno hotové najednou a nechceš to skládat sám, poskládej si tady balíček. Později bude stát 99 Kč. <strong>Platba se připravuje</strong> — koupit ho zatím nejde a do té doby ho můžeš použít bez placení. Seznam dluhů, nahrání PDF, e-mail do poradny a základní pomoc zůstávají zdarma.</p>
-
-      <div class="price-card paid" style="margin-bottom:22px">
-        <h3>Všechno na jednom místě</h3>
-        <div class="price">99 Kč <small>jednorázově, později</small></div>
-        <ul>
-          <li><strong>Přehled pro poradnu</strong> ke stažení a tisku</li>
-          <li><strong>Dopisy věřiteli a exekutorovi</strong> vyplněné z tvého seznamu</li>
-          <li><strong>Jednoduchý měsíční rozpočet</strong></li>
-          <li><strong>Plán prvních 14 dní</strong> krok za krokem</li>
-        </ul>
-        <div class="cta-row" style="margin-top:0">
-          <button class="btn" type="button" disabled>Platba se připravuje</button>
-          <a class="btn btn-primary" href="#prehled">Začít seznamem zdarma</a>
-        </div>
-        <p class="privacy">Koupit balíček zatím nejde, platba není nastavená. Do té doby ho níže použiješ bez placení. Poradna ti pomůže zdarma i bez balíčku. Balíček není podmínka pomoci, jen ti ušetří skládání papírů.</p>
-      </div>
+      <h2>Přehled a plán zdarma</h2>
+      <p class="section-lead">Když chceš mít všechno hotové najednou, poskládej si tady přehled pro poradnu, dopis, rozpočet a plán prvních 14 dní. Je to zdarma, stejně jako seznam dluhů, nahrání PDF a e-mail do poradny.</p>
 
       <div class="package-grid">
         <div class="card">
@@ -652,7 +634,7 @@ footer{border-top:1px solid var(--line);padding:24px 0 38px;color:var(--muted);f
             <li><strong>Přečíst PDF</strong>, které nahraješ, a vytáhnout z něj věřitele, částku a termín.</li>
             <li><strong>Sečíst seznam</strong> a ukázat, co je po splatnosti.</li>
             <li><strong>Připravit e-mail</strong> do poradny a seznam ke stažení.</li>
-            <li><strong>Poskládat balíček</strong> s přehledem, dopisem, rozpočtem a plánem prvních 14 dní. Později za 99 Kč, platba se připravuje, zatím bez placení.</li>
+            <li><strong>Poskládat přehled a plán</strong> s dopisem, rozpočtem a plánem prvních 14 dní, zdarma.</li>
           </ul>
         </div>
         <div class="card">
@@ -693,8 +675,8 @@ footer{border-top:1px solid var(--line);padding:24px 0 38px;color:var(--muted);f
         <p style="margin:0;color:var(--muted)">Klidník vznikl proto, aby člověk nemusel na první schůzku přijít s krabicí papírů a pocitem, že neví vůbec nic. Když vám to dává smysl, projděte ho s klientem společně, nebo mu ho dejte jako domácí úkol před schůzkou.</p>
         <ol>
           <li><div><strong>Seznam vznikne u klienta.</strong><p>PDF i seznam zůstávají jen v jeho prohlížeči. Nic se nikam neposílá a nikde se neukládá, takže se nemusí bát, kam jeho papíry putují.</p></div></li>
-          <li><div><strong>Na schůzku přijde s přehledem.</strong><p>Stáhne si seznam, rozpočet a plán prvních 14 dní z balíčku, nebo vám pošle připravený e-mail ze svojí schránky.</p></div></li>
-          <li><div><strong>Základ je zdarma a nic to neslibuje.</strong><p>Seznam, PDF i e-mail do poradny jsou zdarma. Balíček bude později za 99 Kč, platba se připravuje a zatím ho klient použije bez placení. Není to poradna ani právní pomoc a částky si klient musí ověřit u věřitelů.</p></div></li>
+          <li><div><strong>Na schůzku přijde s přehledem.</strong><p>Stáhne si seznam, rozpočet a plán prvních 14 dní, nebo vám pošle připravený e-mail ze svojí schránky.</p></div></li>
+          <li><div><strong>Základ je zdarma a nic to neslibuje.</strong><p>Seznam, PDF, e-mail do poradny i přehled s plánem jsou zdarma. Není to poradna ani právní pomoc a částky si klient musí ověřit u věřitelů.</p></div></li>
         </ol>
         <p style="margin:16px 0 0;color:var(--muted)">Když na stránce něco chybí nebo mate, napište mi na <a href="mailto:zobasek23@gmail.com?subject=Klidn%C3%ADk%20%E2%80%94%20poradna">zobasek23@gmail.com</a>. Upravím to. — zobasek</p>
       </div>
@@ -2349,7 +2331,7 @@ footer{border-top:1px solid var(--line);padding:24px 0 38px;color:var(--muted);f
     if(e.dataTransfer) handleFiles(e.dataTransfer.files);
   });
 
-  /* ---- Balíček za 99 Kč (platba se připravuje): přehled, dopisy, rozpočet, plán ----
+  /* ---- Přehled a plán zdarma: přehled, dopisy, rozpočet, plán ----
      Všechno se skládá v prohlížeči ze seznamu výše,
      nic se neposílá a nikde se neukládá. */
   var letterEdited=false;
