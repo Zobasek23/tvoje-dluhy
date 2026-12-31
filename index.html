@@ -342,8 +342,8 @@ img,svg,video{max-width:100%}
         <p class="subtitle">Dluhy pohromadě. Další krok jasně.</p>
         <div class="intro">
           <p>Ahoj, jsem <strong>zobasek</strong>. Sám dluhy řeším, tak jsem si udělal Klidníka.</p>
-          <p>Sepiš si sem, komu dlužíš a kolik. Nebo nahraj PDF, případně vyfoť papír, třeba dopis od exekutora nebo seznam exekucí. Stránka z něj vytáhne částky a udělá jeden seznam.</p>
-          <p>Hotový seznam pak můžeš poslat do bezplatné dluhové poradny. E-mail se připraví tady, odeslat ho musíš sám ze svojí schránky. <strong>Seznam, PDF i e-mail do poradny jsou zdarma.</strong> Dole si k tomu můžeš zdarma poskládat přehled, dopis, rozpočet a plán.</p>
+          <p>Napiš sem, komu dlužíš a kolik. Nebo nahraj PDF, případně vyfoť dopis od exekutora. Vytáhnu z něj částky do jednoho seznamu.</p>
+          <p>Seznam pak pošli do dluhové poradny. E-mail ti připravím tady, odešleš ho sám. <strong>Celý Klidník je zdarma.</strong></p>
         </div>
         <div class="cta-row">
           <a class="btn btn-primary" href="#nahrat-pdf">Nahrát PDF nebo fotku</a>
@@ -351,7 +351,7 @@ img,svg,video{max-width:100%}
           <a class="btn" href="#kde-hledat">Nevím, komu dlužím</a>
         </div>
         <div class="note-box">
-          <p><strong>Předem říkám:</strong> nejsem právník ani poradna a tahle stránka není umělá inteligence, která by za tebe něco vyřídila. Je to obyčejný web: PDF i fotku přečte přímo ve tvém prohlížeči podle pevných pravidel, nikam je neposílá. Všechny dluhy za tebe nenajde, takové místo neexistuje. Částky si vždy ověř u věřitele nebo exekutora.</p>
+          <p><strong>Předem:</strong> nejsem právník ani poradna. PDF i fotka se čtou jen v tvém prohlížeči, nikam se neposílají. Všechny dluhy tu nenajdeš, takové místo není. Částky si ověř u věřitele nebo exekutora.</p>
         </div>
         <div class="muj-web">
           <p><strong>Jsem Zbyněk.</strong> Svůj příběh píšu na Přehled mého života.</p>
@@ -375,7 +375,7 @@ img,svg,video{max-width:100%}
   <section id="prehled">
     <div class="wrap">
       <h2>Seznam dluhů</h2>
-      <p class="section-lead">Přidej každý dluh zvlášť. Když částku neznáš, nech ji prázdnou. I to je dobré vědět.</p>
+      <p class="section-lead">Každý dluh zvlášť. Neznáš částku? Nech ji prázdnou.</p>
 
       <div class="card upload" id="nahrat-pdf">
         <h3>Nahrát PDF nebo fotku papíru</h3>
@@ -505,7 +505,7 @@ img,svg,video{max-width:100%}
     <div class="wrap">
       <div class="next">
         <h2>Co dál</h2>
-        <p style="margin:0;color:var(--muted)">Seznam sám dluhy nevyřeší. Pošli ho někomu, kdo ti zdarma řekne, co řešit první.</p>
+        <p style="margin:0;color:var(--muted)">Seznam sám nic nevyřeší. Pošli ho do poradny, řeknou ti, co řešit první.</p>
         <ol id="nextSteps"></ol>
       </div>
 
@@ -595,13 +595,13 @@ img,svg,video{max-width:100%}
 
   <section id="balicek" aria-label="Přehled a plán zdarma">
     <div class="wrap">
-      <h2>Přehled a plán zdarma</h2>
-      <p class="section-lead">Když chceš mít všechno hotové najednou, poskládej si tady přehled pro poradnu, dopis, rozpočet a plán prvních 14 dní. Je to zdarma, stejně jako seznam dluhů, nahrání PDF či fotky a e-mail do poradny.</p>
+      <h2>Přehled a plán</h2>
+      <p class="section-lead">Tady si poskládáš přehled pro poradnu, dopis, rozpočet a plán na prvních 14 dní.</p>
 
       <div class="package-grid">
         <div class="card">
           <h3>Měsíční rozpočet</h3>
-          <p class="hint">Napiš, kolik ti chodí a kolik musíš dát na nutné věci. Uvidíš, kolik ti zbývá na splátky.</p>
+          <p class="hint">Kolik ti chodí, kolik musíš dát na nutné věci. Zbytek je na splátky.</p>
           <label for="bIncome">Příjem za měsíc (Kč)</label>
           <input id="bIncome" type="text" inputmode="decimal" placeholder="Např. 18 000">
           <div class="two">
@@ -655,13 +655,13 @@ img,svg,video{max-width:100%}
 
       <div class="card" style="margin-top:14px">
         <h3>Plán prvních 14 dní</h3>
-        <p class="hint" id="planHint">Plán se poskládá podle tvého seznamu. Nejde o to zvládnout všechno hned. Jde o pořadí.</p>
+        <p class="hint" id="planHint">Plán podle tvého seznamu. Ne všechno hned. Jen pořadí.</p>
         <ol class="plan-list" id="planList"></ol>
       </div>
 
       <div class="card" style="margin-top:14px">
         <h3>Přehled pro poradnu a plán</h3>
-        <p class="hint">Tady je všechno pohromadě: seznam dluhů, rozpočet, dopis a plán. Stáhni si to jako text, nebo jako stránku, kterou otevřeš a vytiskneš.</p>
+        <p class="hint">Seznam, rozpočet, dopis a plán pohromadě. Stáhni si to, nebo vytiskni.</p>
         <pre class="package-preview" id="packagePreview"></pre>
         <div class="cta-row" style="margin-top:14px">
           <button class="btn btn-primary" type="button" id="downloadPackageBtn">Stáhnout celý přehled (.txt)</button>
@@ -677,7 +677,7 @@ img,svg,video{max-width:100%}
   <section id="kde-hledat">
     <div class="wrap">
       <h2>Nevíš, komu všemu dlužíš?</h2>
-      <p class="section-lead">Projdi tahle místa. Co najdeš, přidej do seznamu. Žádný jeden výpis ti neukáže všechno.</p>
+      <p class="section-lead">Projdi tahle místa. Co najdeš, přidej sem. Jeden výpis ti všechno neukáže.</p>
       <div class="grid">
         <article class="source">
           <h3>Datová schránka a dopisy</h3>
@@ -718,8 +718,8 @@ img,svg,video{max-width:100%}
 
   <section id="jak-to-funguje">
     <div class="wrap">
-      <h2>Co tahle stránka neumí</h2>
-      <p class="section-lead">Aby bylo jasno hned na začátku.</p>
+      <h2>Co umí a co ne</h2>
+      
       <div class="split">
         <div class="card">
           <h3>Co umí</h3>
@@ -727,7 +727,7 @@ img,svg,video{max-width:100%}
             <li><strong>Přečíst PDF nebo fotku papíru</strong>, které nahraješ, a vytáhnout z nich věřitele, částku a termín.</li>
             <li><strong>Sečíst seznam</strong> a ukázat, co je po splatnosti.</li>
             <li><strong>Připravit e-mail</strong> do poradny a seznam ke stažení.</li>
-            <li><strong>Poskládat přehled a plán</strong> s dopisem, rozpočtem a plánem prvních 14 dní, zdarma.</li>
+            <li><strong>Poskládat přehled a plán</strong> na prvních 14 dní.</li>
           </ul>
         </div>
         <div class="card">
@@ -737,7 +737,7 @@ img,svg,video{max-width:100%}
             <li><strong>Vidět soukromé půjčky</strong> od lidí a firem mimo registry.</li>
             <li><strong>Říct přesnou částku.</strong> Úroky a náklady běží dál. Konečné číslo zná jen věřitel nebo exekutor.</li>
             <li><strong>Přečíst každou fotku bez chyby.</strong> Rozmazaný, tmavý nebo křivý papír může přečíst špatně. Údaje si vždy zkontroluj.</li>
-            <li><strong>Rozhodnout za tebe.</strong> Není to právník, poradna ani umělá inteligence. E-mail ani dopis sama nepošle, odesíláš je ty.</li>
+            <li><strong>Rozhodnout za tebe.</strong> E-mail ani dopis sama nepošle. Odesíláš je ty.</li>
           </ul>
         </div>
       </div>
@@ -748,8 +748,8 @@ img,svg,video{max-width:100%}
     <div class="wrap">
       <div class="help">
         <div>
-          <h2>Pomoc s dluhy je zdarma</h2>
-          <p>Dluhové poradny pomůžou zdarma, i se sepsáním návrhu na oddlužení. Vezmi si s sebou seznam odsud.</p>
+          <h2>Pomoc je zdarma</h2>
+          <p>Poradny pomůžou zdarma, i s návrhem na oddlužení. Vezmi si seznam odsud.</p>
           <p>Pozor na firmy, které chtějí peníze předem za „oddlužení“.</p>
         </div>
         <div>
@@ -765,11 +765,11 @@ img,svg,video{max-width:100%}
     <div class="wrap">
       <div class="next">
         <h2>Pro poradny a sociální pracovníky</h2>
-        <p style="margin:0;color:var(--muted)">Klidník vznikl proto, aby člověk nemusel na první schůzku přijít s krabicí papírů a pocitem, že neví vůbec nic. Když vám to dává smysl, projděte ho s klientem společně, nebo mu ho dejte jako domácí úkol před schůzkou.</p>
+        <p style="margin:0;color:var(--muted)">Aby klient nepřišel na první schůzku s krabicí papírů. Projděte Klidník spolu, nebo mu ho dejte před schůzkou domů.</p>
         <ol>
-          <li><div><strong>Seznam vznikne u klienta.</strong><p>PDF, fotky i seznam zůstávají jen v jeho prohlížeči. Nic se nikam neposílá a nikde se neukládá, takže se nemusí bát, kam jeho papíry putují.</p></div></li>
+          <li><div><strong>Seznam vznikne u klienta.</strong><p>PDF, fotky i seznam zůstávají v jeho prohlížeči. Nikam se neposílají.</p></div></li>
           <li><div><strong>Na schůzku přijde s přehledem.</strong><p>Stáhne si seznam, rozpočet a plán prvních 14 dní, nebo vám pošle připravený e-mail ze svojí schránky.</p></div></li>
-          <li><div><strong>Základ je zdarma a nic to neslibuje.</strong><p>Seznam, PDF, fotky, e-mail do poradny i přehled s plánem jsou zdarma. Není to poradna ani právní pomoc a částky si klient musí ověřit u věřitelů.</p></div></li>
+          <li><div><strong>Nic to neslibuje.</strong><p>Není to poradna ani právní pomoc. Částky si klient ověří u věřitelů.</p></div></li>
         </ol>
         <p style="margin:16px 0 0;color:var(--muted)">Když na stránce něco chybí nebo mate, napište mi na <a href="mailto:zobasek23@gmail.com?subject=Klidn%C3%ADk%20%E2%80%94%20poradna">zobasek23@gmail.com</a>. Upravím to. — zobasek</p>
       </div>
@@ -780,7 +780,7 @@ img,svg,video{max-width:100%}
     <div class="wrap">
       <form class="feedback-card" id="feedbackForm" novalidate>
         <h2>Pomohl ti Klidník?</h2>
-        <p class="lead">Napiš mi to normálně. Podle toho ho vylepším. Jméno sem psát nemusíš a odpověď se nikde veřejně neukáže.</p>
+        <p class="lead">Napiš mi to normálně. Jméno psát nemusíš, odpověď se nikde neukáže.</p>
         <fieldset style="border:0;margin:18px 0 0;padding:0">
           <legend style="font-weight:700;font-size:.93rem;padding:0">Pomohlo ti to?</legend>
           <div class="feedback-options">
@@ -806,7 +806,7 @@ img,svg,video{max-width:100%}
       <div class="author">
         <div>
           <h2>Kdo to udělal</h2>
-          <p>Stránku dělám já. Sám mám dluhy a vím, jaký je to chaos, když je jich víc a člověk neví, co řešit první.</p>
+          <p>Dělám to já. Sám mám dluhy. Vím, jaký je to chaos, když nevíš, co řešit první.</p>
           <p style="margin-top:8px">Když najdeš chybu, nebo máš nápad, napiš mi.</p>
           <p class="signature">— zobasek</p>
         </div>
