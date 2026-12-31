@@ -682,35 +682,29 @@ img,svg,video{max-width:100%}
         <article class="source">
           <h3>Datová schránka a dopisy</h3>
           <p>Výzvy od soudů, exekutorů a úřadů chodí do datovky. Projdi ji i starou poštu. Hledej slova exekuce, platební rozkaz, výzva k úhradě.</p>
-          <button class="btn btn-small" type="button" data-prefill="Z datové schránky|Exekuce">Přidat do seznamu</button>
         </article>
         <article class="source">
           <h3>Centrální evidence exekucí</h3>
           <p>Oficiální evidence exekucí od soudních exekutorů. Výpis se platí. Nejsou v ní třeba daňové exekuce ani dluhy u zdravotních pojišťoven.</p>
           <div class="cta-row">
             <a class="btn btn-small" href="https://www.ceecr.cz/informace-o-exekucich/promlceni-exekuce" target="_blank" rel="noopener">Informace o evidenci</a>
-            <button class="btn btn-small" type="button" data-prefill="Exekutor z evidence|Exekuce">Přidat do seznamu</button>
           </div>
         </article>
         <article class="source">
           <h3>Insolvenční rejstřík (ISIR)</h3>
           <p>Veřejný a zdarma. Ukáže, jestli na tebe běží insolvenční řízení. Běžné dluhy ani exekuce v něm nenajdeš.</p>
-          <button class="btn btn-small" type="button" data-prefill="Insolvenční řízení|Jiné">Přidat do seznamu</button>
         </article>
         <article class="source">
           <h3>Zdravotní pojišťovna a ČSSZ</h3>
           <p>Požádej o vyčíslení dlužného pojistného. U pojišťovny i u sociálky zvlášť. V evidenci exekucí tyhle dluhy neuvidíš a penále běží dál.</p>
-          <button class="btn btn-small" type="button" data-prefill="Zdravotní pojišťovna|Zdravotní / sociální pojištění">Přidat do seznamu</button>
         </article>
         <article class="source">
           <h3>Banky, půjčky a registry</h3>
           <p>Výpis z registrů (SOLUS, BRKI, NRKI) ukáže, jak tě vidí věřitelé. K tomu projdi staré smlouvy a výpisy z účtů, i těch zablokovaných.</p>
-          <button class="btn btn-small" type="button" data-prefill="Půjčka z registru|Půjčka / úvěr">Přidat do seznamu</button>
         </article>
         <article class="source">
           <h3>Pokuty, energie, telefon, nájem</h3>
           <p>Dopravní podniky, města, energie, operátoři, pronajímatelé. Tyhle dluhy v žádném registru nejsou. Zjistíš je jen dotazem přímo u nich.</p>
-          <button class="btn btn-small" type="button" data-prefill="Pokuta / nedoplatek|Pokuta">Přidat do seznamu</button>
         </article>
       </div>
     </div>
@@ -1204,17 +1198,6 @@ img,svg,video{max-width:100%}
     });
   });
 
-  Array.prototype.forEach.call(document.querySelectorAll("[data-prefill]"),function(btn){
-    btn.addEventListener("click",function(){
-      if(editingId!==null) cancelEdit();
-      var parts=btn.getAttribute("data-prefill").split("|");
-      $("fCreditor").value=parts[0];
-      $("fType").value=parts[1];
-      document.getElementById("prehled").scrollIntoView({behavior:"smooth"});
-      setTimeout(function(){$("fCreditor").focus();$("fCreditor").select();},450);
-      toast("Doplň věřitele a částku, když ji znáš.");
-    });
-  });
 
   function summaryText(){
     var known=0, unknown=0, monthly=0, outside=0, outsideUnknown=0;
