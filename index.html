@@ -380,8 +380,8 @@ img,svg,video{max-width:100%}
       <div class="card upload" id="nahrat-pdf">
         <h3>Nahrát PDF nebo fotku papíru</h3>
         <p class="hint">Dopis od exekutora, výzva k úhradě, platební rozkaz, vyúčtování. Nebo seznam, kde je na každém řádku věřitel a částka — ten se rozdělí na jednotlivé dluhy.</p>
-        <p class="hint">Stránka z PDF i z fotky vytáhne věřitele, částku a termín. U fotky text přečte přímo v prohlížeči. Rozpoznávání může dělat chyby, hlavně u rozmazané fotky, takže si všechny údaje před přidáním zkontroluj.</p>
-        <p class="hint"><strong>Nefot rodné číslo, hesla ani jiné citlivé údaje, které nejsou potřeba.</strong> Když na papíru jsou, zakryj je před focením.</p>
+        <p class="hint">Z PDF i z fotky vytáhnu věřitele, částku a termín. U fotky se text čte přímo v prohlížeči. Může se splést, hlavně když je fotka rozmazaná. Údaje si pak zkontroluj.</p>
+        <p class="hint"><strong>Nefot rodné číslo ani hesla.</strong> Když na papíru jsou, zakryj je.</p>
         <div class="dropzone" id="dropzone">
           <p>Přetáhni sem PDF nebo fotku</p>
           <p class="small">nebo vyber soubor z mobilu či počítače. Jde nahrát i víc souborů najednou.<br>PDF i fotka se čtou jen ve tvém prohlížeči. Nikam se neposílají a nikde se neukládají.</p>
@@ -2407,6 +2407,7 @@ img,svg,video{max-width:100%}
   }
 
 
+  /* Fotky papírů: text se čte tady v prohlížeči, fotka nikam nejde. */
   var tesseractPromise=null, photoPreviewUrl=null;
   function loadTesseract(){
     if(window.Tesseract) return Promise.resolve(window.Tesseract);
@@ -2428,9 +2429,10 @@ img,svg,video{max-width:100%}
     var box=$("photoPreview");
     if(photoPreviewUrl) URL.revokeObjectURL(photoPreviewUrl);
     photoPreviewUrl=URL.createObjectURL(file);
-    box.innerHTML='<div class="photo-preview"><img alt="Náhled nahrané fotky papíru"><p>Fotka zůstává jen v tvém prohlížeči. Rozpoznaný text si potom pečlivě zkontroluj.</p></div>';
+    box.innerHTML='<div class="photo-preview"><img alt="Náhled nahrané fotky papíru"><p>Fotka zůstává jen v tvém prohlížeči. Co z ní přečtu, si pak zkontroluj.</p></div>';
     box.querySelector('img').src=photoPreviewUrl;
   }
+  /* Fotku trochu upravím, ať se text líp čte. */
   function preparePhoto(file){
     return new Promise(function(resolve,reject){
       var url=URL.createObjectURL(file), img=new Image();
