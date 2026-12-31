@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="dark">
 <link rel="icon" href="data:,">
 <title>Klidník — Dluhy pohromadě. Další krok jasně.</title>
-<meta name="description" content="Klidník — Dluhy pohromadě. Další krok jasně. Sepiš si dluhy na jedno místo, nebo nahraj PDF. Stránka z něj vytáhne částky a připraví e-mail do bezplatné dluhové poradny. Zdarma. — zobasek">
+<meta name="description" content="Klidník — Dluhy pohromadě. Další krok jasně. Sepiš si dluhy na jedno místo, nebo nahraj PDF či fotku papíru. Stránka z něj vytáhne částky a připraví e-mail do bezplatné dluhové poradny. Zdarma. — zobasek">
 <meta name="author" content="zobasek">
 <meta name="theme-color" content="#0b1611">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
@@ -22,7 +22,7 @@
 <meta property="og:locale" content="cs_CZ">
 <meta property="og:site_name" content="Klidník">
 <meta property="og:title" content="Klidník — Dluhy pohromadě. Další krok jasně.">
-<meta property="og:description" content="Sepiš si dluhy na jedno místo, nebo nahraj PDF. Klidník připraví přehled, termíny a e-mail do bezplatné dluhové poradny. Zdarma.">
+<meta property="og:description" content="Sepiš si dluhy na jedno místo, nebo nahraj PDF či fotku papíru. Klidník připraví přehled, termíny a e-mail do bezplatné dluhové poradny. Zdarma.">
 <meta property="og:url" content="https://zobasek23.github.io/tvoje-dluhy/">
 <meta property="og:image" content="https://zobasek23.github.io/tvoje-dluhy/assets/og-klidnik.svg">
 <meta property="og:image:type" content="image/svg+xml">
@@ -39,7 +39,7 @@
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
 {"@type":"WebSite","@id":"https://zobasek23.github.io/tvoje-dluhy/#web","url":"https://zobasek23.github.io/tvoje-dluhy/","name":"Klidník","inLanguage":"cs","author":{"@type":"Person","name":"Zbyněk Lojda","alternateName":"zobasek","url":"https://zobasek23.github.io/prehled-meho-zivota/"}},
-{"@type":"WebApplication","@id":"https://zobasek23.github.io/tvoje-dluhy/#klidnik","url":"https://zobasek23.github.io/tvoje-dluhy/","name":"Klidník","description":"Přehled dluhů, termínů a dalšího kroku. Sepiš si dluhy, nebo nahraj PDF a připrav si e-mail do bezplatné dluhové poradny.","applicationCategory":"FinanceApplication","operatingSystem":"Web","inLanguage":"cs","isAccessibleForFree":true,"keywords":"dluhy, exekuce, oddlužení, dluhová poradna, pomoc s dluhy, přehled dluhů","author":{"@type":"Person","name":"Zbyněk Lojda","alternateName":"zobasek","url":"https://zobasek23.github.io/prehled-meho-zivota/"},"offers":{"@type":"Offer","price":"0","priceCurrency":"CZK"}}
+{"@type":"WebApplication","@id":"https://zobasek23.github.io/tvoje-dluhy/#klidnik","url":"https://zobasek23.github.io/tvoje-dluhy/","name":"Klidník","description":"Přehled dluhů, termínů a dalšího kroku. Sepiš si dluhy, nebo nahraj PDF či fotku papíru a připrav si e-mail do bezplatné dluhové poradny.","applicationCategory":"FinanceApplication","operatingSystem":"Web","inLanguage":"cs","isAccessibleForFree":true,"keywords":"dluhy, exekuce, oddlužení, dluhová poradna, pomoc s dluhy, přehled dluhů","author":{"@type":"Person","name":"Zbyněk Lojda","alternateName":"zobasek","url":"https://zobasek23.github.io/prehled-meho-zivota/"},"offers":{"@type":"Offer","price":"0","priceCurrency":"CZK"}}
 ]}
 </script>
 
@@ -173,6 +173,12 @@ footer{border-top:1px solid var(--line);padding:24px 0 38px;color:var(--muted);f
 .upload-status{margin-top:13px;font-weight:600;font-size:.94rem;display:none}
 .upload-status.show{display:block}
 .upload-status.err{color:var(--red)}
+.upload-actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.upload-actions .btn{min-height:54px;display:inline-flex;align-items:center;justify-content:center}
+.photo-preview{margin-top:15px;text-align:left}
+.photo-preview img{display:block;max-width:100%;max-height:420px;margin:0 auto;border-radius:14px;border:1px solid var(--line);object-fit:contain;background:#fff}
+.photo-preview p{color:var(--amber);font-weight:600;margin:10px 0 0;text-align:center}
+@media(max-width:640px){.upload-actions{display:grid}.upload-actions .btn{width:100%}}
 .result{border:1px solid var(--line);border-radius:18px;padding:19px;margin-top:15px;background:var(--surface2)}
 .result-head{display:flex;justify-content:space-between;gap:14px;align-items:flex-start;flex-wrap:wrap}
 .result-head h4{margin:0;font-size:1.09rem;word-break:break-word}
@@ -336,16 +342,16 @@ img,svg,video{max-width:100%}
         <p class="subtitle">Dluhy pohromadě. Další krok jasně.</p>
         <div class="intro">
           <p>Ahoj, jsem <strong>zobasek</strong>. Sám dluhy řeším, tak jsem si udělal Klidníka.</p>
-          <p>Sepiš si sem, komu dlužíš a kolik. Nebo nahraj PDF, třeba dopis od exekutora nebo seznam exekucí. Stránka z něj vytáhne částky a udělá jeden seznam.</p>
+          <p>Sepiš si sem, komu dlužíš a kolik. Nebo nahraj PDF, případně vyfoť papír, třeba dopis od exekutora nebo seznam exekucí. Stránka z něj vytáhne částky a udělá jeden seznam.</p>
           <p>Hotový seznam pak můžeš poslat do bezplatné dluhové poradny. E-mail se připraví tady, odeslat ho musíš sám ze svojí schránky. <strong>Seznam, PDF i e-mail do poradny jsou zdarma.</strong> Dole si k tomu můžeš zdarma poskládat přehled, dopis, rozpočet a plán.</p>
         </div>
         <div class="cta-row">
-          <a class="btn btn-primary" href="#nahrat-pdf">Nahrát PDF</a>
+          <a class="btn btn-primary" href="#nahrat-pdf">Nahrát PDF nebo fotku</a>
           <a class="btn" href="#prehled">Napsat dluhy ručně</a>
           <a class="btn" href="#kde-hledat">Nevím, komu dlužím</a>
         </div>
         <div class="note-box">
-          <p><strong>Předem říkám:</strong> nejsem právník ani poradna a tahle stránka není umělá inteligence, která by za tebe něco vyřídila. Je to obyčejný web: PDF přečte přímo ve tvém prohlížeči podle pevných pravidel, nikam ho neposílá. Všechny dluhy za tebe nenajde, takové místo neexistuje. Částky si vždy ověř u věřitele nebo exekutora.</p>
+          <p><strong>Předem říkám:</strong> nejsem právník ani poradna a tahle stránka není umělá inteligence, která by za tebe něco vyřídila. Je to obyčejný web: PDF i fotku přečte přímo ve tvém prohlížeči podle pevných pravidel, nikam je neposílá. Všechny dluhy za tebe nenajde, takové místo neexistuje. Částky si vždy ověř u věřitele nebo exekutora.</p>
         </div>
         <div class="muj-web">
           <p><strong>Jsem Zbyněk.</strong> Svůj příběh píšu na Přehled mého života.</p>
@@ -372,16 +378,24 @@ img,svg,video{max-width:100%}
       <p class="section-lead">Přidej každý dluh zvlášť. Když částku neznáš, nech ji prázdnou. I to je dobré vědět.</p>
 
       <div class="card upload" id="nahrat-pdf">
-        <h3>Nahrát PDF</h3>
+        <h3>Nahrát PDF nebo fotku papíru</h3>
         <p class="hint">Dopis od exekutora, výzva k úhradě, platební rozkaz, vyúčtování. Nebo seznam, kde je na každém řádku věřitel a částka — ten se rozdělí na jednotlivé dluhy.</p>
-        <p class="hint">Stránka z PDF vytáhne věřitele, částku a termín. Před přidáním do seznamu si to zkontroluj, může se splést.</p>
+        <p class="hint">Stránka z PDF i z fotky vytáhne věřitele, částku a termín. U fotky text přečte přímo v prohlížeči. Rozpoznávání může dělat chyby, hlavně u rozmazané fotky, takže si všechny údaje před přidáním zkontroluj.</p>
+        <p class="hint"><strong>Nefot rodné číslo, hesla ani jiné citlivé údaje, které nejsou potřeba.</strong> Když na papíru jsou, zakryj je před focením.</p>
         <div class="dropzone" id="dropzone">
-          <p>Přetáhni sem PDF</p>
-          <p class="small">nebo vyber soubor z mobilu či počítače. Jde nahrát i víc PDF najednou.<br>PDF se čte jen ve tvém prohlížeči. Nikam se neposílá a nikde se neukládá.</p>
-          <label class="btn btn-primary" for="pdfInput" style="margin:0">Vybrat PDF</label>
+          <p>Přetáhni sem PDF nebo fotku</p>
+          <p class="small">nebo vyber soubor z mobilu či počítače. Jde nahrát i víc souborů najednou.<br>PDF i fotka se čtou jen ve tvém prohlížeči. Nikam se neposílají a nikde se neukládají.</p>
+          <div class="upload-actions">
+            <label class="btn btn-primary" for="pdfInput" style="margin:0">Vybrat PDF</label>
+            <label class="btn btn-primary" for="photoCameraInput" style="margin:0">Vyfotit papír</label>
+            <label class="btn" for="photoInput" style="margin:0">Vybrat fotku</label>
+          </div>
           <input id="pdfInput" type="file" accept="application/pdf,.pdf" multiple hidden>
+          <input id="photoCameraInput" type="file" accept="image/*" capture="environment" hidden>
+          <input id="photoInput" type="file" accept="image/*" multiple hidden>
         </div>
         <div class="upload-status" id="uploadStatus" role="status" aria-live="polite"></div>
+        <div id="photoPreview"></div>
         <div id="pdfResults"></div>
       </div>
 
@@ -582,7 +596,7 @@ img,svg,video{max-width:100%}
   <section id="balicek" aria-label="Přehled a plán zdarma">
     <div class="wrap">
       <h2>Přehled a plán zdarma</h2>
-      <p class="section-lead">Když chceš mít všechno hotové najednou, poskládej si tady přehled pro poradnu, dopis, rozpočet a plán prvních 14 dní. Je to zdarma, stejně jako seznam dluhů, nahrání PDF a e-mail do poradny.</p>
+      <p class="section-lead">Když chceš mít všechno hotové najednou, poskládej si tady přehled pro poradnu, dopis, rozpočet a plán prvních 14 dní. Je to zdarma, stejně jako seznam dluhů, nahrání PDF či fotky a e-mail do poradny.</p>
 
       <div class="package-grid">
         <div class="card">
@@ -710,7 +724,7 @@ img,svg,video{max-width:100%}
         <div class="card">
           <h3>Co umí</h3>
           <ul>
-            <li><strong>Přečíst PDF</strong>, které nahraješ, a vytáhnout z něj věřitele, částku a termín.</li>
+            <li><strong>Přečíst PDF nebo fotku papíru</strong>, které nahraješ, a vytáhnout z nich věřitele, částku a termín.</li>
             <li><strong>Sečíst seznam</strong> a ukázat, co je po splatnosti.</li>
             <li><strong>Připravit e-mail</strong> do poradny a seznam ke stažení.</li>
             <li><strong>Poskládat přehled a plán</strong> s dopisem, rozpočtem a plánem prvních 14 dní, zdarma.</li>
@@ -722,7 +736,7 @@ img,svg,video{max-width:100%}
             <li><strong>Najít všechny tvoje dluhy.</strong> Jedna databáze všech dluhů neexistuje. Každý věřitel si vede svoje.</li>
             <li><strong>Vidět soukromé půjčky</strong> od lidí a firem mimo registry.</li>
             <li><strong>Říct přesnou částku.</strong> Úroky a náklady běží dál. Konečné číslo zná jen věřitel nebo exekutor.</li>
-            <li><strong>Přečíst fotku ani sken.</strong> Zatím jen PDF s textem.</li>
+            <li><strong>Přečíst každou fotku bez chyby.</strong> Rozmazaný, tmavý nebo křivý papír může přečíst špatně. Údaje si vždy zkontroluj.</li>
             <li><strong>Rozhodnout za tebe.</strong> Není to právník, poradna ani umělá inteligence. E-mail ani dopis sama nepošle, odesíláš je ty.</li>
           </ul>
         </div>
@@ -753,9 +767,9 @@ img,svg,video{max-width:100%}
         <h2>Pro poradny a sociální pracovníky</h2>
         <p style="margin:0;color:var(--muted)">Klidník vznikl proto, aby člověk nemusel na první schůzku přijít s krabicí papírů a pocitem, že neví vůbec nic. Když vám to dává smysl, projděte ho s klientem společně, nebo mu ho dejte jako domácí úkol před schůzkou.</p>
         <ol>
-          <li><div><strong>Seznam vznikne u klienta.</strong><p>PDF i seznam zůstávají jen v jeho prohlížeči. Nic se nikam neposílá a nikde se neukládá, takže se nemusí bát, kam jeho papíry putují.</p></div></li>
+          <li><div><strong>Seznam vznikne u klienta.</strong><p>PDF, fotky i seznam zůstávají jen v jeho prohlížeči. Nic se nikam neposílá a nikde se neukládá, takže se nemusí bát, kam jeho papíry putují.</p></div></li>
           <li><div><strong>Na schůzku přijde s přehledem.</strong><p>Stáhne si seznam, rozpočet a plán prvních 14 dní, nebo vám pošle připravený e-mail ze svojí schránky.</p></div></li>
-          <li><div><strong>Základ je zdarma a nic to neslibuje.</strong><p>Seznam, PDF, e-mail do poradny i přehled s plánem jsou zdarma. Není to poradna ani právní pomoc a částky si klient musí ověřit u věřitelů.</p></div></li>
+          <li><div><strong>Základ je zdarma a nic to neslibuje.</strong><p>Seznam, PDF, fotky, e-mail do poradny i přehled s plánem jsou zdarma. Není to poradna ani právní pomoc a částky si klient musí ověřit u věřitelů.</p></div></li>
         </ol>
         <p style="margin:16px 0 0;color:var(--muted)">Když na stránce něco chybí nebo mate, napište mi na <a href="mailto:zobasek23@gmail.com?subject=Klidn%C3%ADk%20%E2%80%94%20poradna">zobasek23@gmail.com</a>. Upravím to. — zobasek</p>
       </div>
@@ -806,7 +820,7 @@ img,svg,video{max-width:100%}
   <div class="wrap">
     <p><strong>Klidník</strong> — Dluhy pohromadě. Další krok jasně. Stránka je pořád ve výstavbě a může se splést. Není to právní ani finanční poradenství. Částky a termíny si ověř u věřitele nebo exekutora.</p>
     <p>Naposledy aktualizováno <time datetime="2026-12-30">30. 12. 2026</time>.</p>
-    <p><strong>Soukromí:</strong> GoatCounter mi anonymně počítá návštěvy stránky. Seznam dluhů ani PDF se nikam neposílají. U zpětné vazby se ukládá jen vybraná odpověď, text a čas odeslání do databáze Supabase; jméno se nesbírá a odpověď se veřejně neukazuje.</p>
+    <p><strong>Soukromí:</strong> GoatCounter mi anonymně počítá návštěvy stránky. Seznam dluhů, PDF ani fotky se nikam neposílají. U zpětné vazby se ukládá jen vybraná odpověď, text a čas odeslání do databáze Supabase; jméno se nesbírá a odpověď se veřejně neukazuje.</p>
     <p>— zobasek</p>
   </div>
 </footer>
@@ -2127,7 +2141,7 @@ img,svg,video{max-width:100%}
       .map(function(t){return '<option'+(t===selected?" selected":"")+'>'+esc(t)+'</option>';}).join("");
   }
 
-  function showListResult(fileName,a){
+  function showListResult(fileName,a,source){
     resultSeq++;
     var id="res"+resultSeq;
     var div=document.createElement("div");
@@ -2142,13 +2156,13 @@ img,svg,video{max-width:100%}
         +'</div>';
     }).join("");
     div.innerHTML=
-      '<div class="result-head"><div><h4>V PDF je seznam '+a.list.length+' dluhů</h4><div class="file">'+esc(fileName)+'</div></div></div>'
+       '<div class="result-head"><div><h4>'+(source==='fotka'?'Na fotce je seznam ':'V PDF je seznam ')+a.list.length+' dluhů</h4><div class="file">'+esc(fileName)+'</div></div></div>'
       +'<p style="color:var(--muted);margin:12px 0 0">Každý řádek zkontroluj. Když je něco špatně, oprav to. Řádek, který tam nepatří, odeber. Pak přidej všechny do seznamu.'
       +(a.list.some(function(it){return it.amount===null;})
         ? ' U řádků bez částky ji dokument neuvádí. Nech ji prázdnou a zjisti ji u exekutora podle spisové značky.'
         : '')
       +'</p>'
-      +'<h5>Dluhy z PDF</h5><div class="list-rows">'+rows+'</div>'
+      +'<h5>'+(source==='fotka'?'Dluhy z fotky':'Dluhy z PDF')+'</h5><div class="list-rows">'+rows+'</div>'
       +'<p class="list-sum" id="'+id+'Sum"></p>'
       +'<h5>Co s tím</h5><ul>'
       +'<li>Částky ber jako orientační. Úroky a náklady můžou běžet dál.</li>'
@@ -2181,7 +2195,7 @@ img,svg,video{max-width:100%}
           : "Součet řádků: "+fmt.format(sum))
         +(unknown?" (u "+unknown+" "+(unknown===1?"řádku":"řádků")+" částka chybí, skutečný součet bude vyšší)":"");
       if(a.listTotal!==null){
-        html+=" · v PDF je uvedeno celkem "+fmt.format(a.listTotal);
+        html+=(source==="fotka"?" · na fotce je uvedeno celkem ":" · v PDF je uvedeno celkem ")+fmt.format(a.listTotal);
         if(Math.abs(sumIn-a.listTotal)<1){
           html+=mimo>0
             ? " — sedí. Řádky mimo součet v celku nejsou."
@@ -2214,14 +2228,14 @@ img,svg,video{max-width:100%}
       /* Duplicita = stejný věřitel (včetně spisové značky), částka,
          typ i zdrojový soubor. Dva různé dluhy u téhož věřitele
          se stejnou částkou se tak nezahodí; opakované nahrání
-         téhož PDF ano. */
-      var rowNote="Ze seznamu v PDF ("+fileName+").";
+         téhož souboru ano. */
+      var rowNote=(source==="fotka"?"Ze seznamu na fotce (":"Ze seznamu v PDF (")+fileName+").";
       function rowKey(creditor,amount,type,note){
         return creditor.toLowerCase()+"|"+(amount===null?"":amount)+"|"+type+"|"+note;
       }
       /* Počítá se kusově: dva stejně vypadající dluhy v jednom PDF
          (dvě stejné pokuty) se přidají oba, ale opakované nahrání
-         téhož PDF nepřidá nic navíc. */
+         téhož souboru nepřidá nic navíc. */
       var existingCounts={}, seenCounts={};
       debts.forEach(function(d){
         var k=rowKey(d.creditor,d.amount,d.type,d.note||"");
@@ -2256,15 +2270,15 @@ img,svg,video{max-width:100%}
     div.scrollIntoView({behavior:"smooth",block:"nearest"});
   }
 
-  function showResult(fileName,a){
-    if(a.list&&a.list.length>=2){ showListResult(fileName,a); return; }
+  function showResult(fileName,a,source){
+    if(a.list&&a.list.length>=2){ showListResult(fileName,a,source); return; }
     resultSeq++;
     var id="res"+resultSeq;
     var levelText={high:"Naléhavé",mid:"Řešit brzy",low:"Méně naléhavé"}[a.level];
     var div=document.createElement("div");
     div.className="result";
     div.innerHTML=
-      '<div class="result-head"><div><h4>Co je v PDF</h4><div class="file">'+esc(fileName)+'</div></div>'
+       '<div class="result-head"><div><h4>'+(source==='fotka'?'Co je na fotce':'Co je v PDF')+'</h4><div class="file">'+esc(fileName)+'</div></div>'
       +'<span class="urgency '+a.level+'">'+levelText+'</span></div>'
       +'<ul>'+findingsHtml(a)+'</ul>'
       +'<h5>Co s tím</h5><ul>'+adviceHtml(a)+'</ul>'
@@ -2392,42 +2406,117 @@ img,svg,video{max-width:100%}
     });
   }
 
+
+  var tesseractPromise=null, photoPreviewUrl=null;
+  function loadTesseract(){
+    if(window.Tesseract) return Promise.resolve(window.Tesseract);
+    if(tesseractPromise) return tesseractPromise;
+    tesseractPromise=new Promise(function(resolve,reject){
+      var sc=document.createElement('script');
+      sc.src='https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js';
+      sc.async=true;
+      sc.onload=function(){
+        if(window.Tesseract) resolve(window.Tesseract);
+        else { tesseractPromise=null; reject(new Error('Čtení fotky se nenačetlo. Zkus to znovu, nebo dluh přidej ručně.')); }
+      };
+      sc.onerror=function(){ tesseractPromise=null; reject(new Error('Čtení fotky se nenačetlo. Zkontroluj připojení a zkus to znovu, nebo dluh přidej ručně.')); };
+      document.head.appendChild(sc);
+    });
+    return tesseractPromise;
+  }
+  function showPhotoPreview(file){
+    var box=$("photoPreview");
+    if(photoPreviewUrl) URL.revokeObjectURL(photoPreviewUrl);
+    photoPreviewUrl=URL.createObjectURL(file);
+    box.innerHTML='<div class="photo-preview"><img alt="Náhled nahrané fotky papíru"><p>Fotka zůstává jen v tvém prohlížeči. Rozpoznaný text si potom pečlivě zkontroluj.</p></div>';
+    box.querySelector('img').src=photoPreviewUrl;
+  }
+  function preparePhoto(file){
+    return new Promise(function(resolve,reject){
+      var url=URL.createObjectURL(file), img=new Image();
+      img.onload=function(){
+        try{
+          var maxSide=2400, scale=Math.min(1,maxSide/Math.max(img.naturalWidth,img.naturalHeight));
+          if(img.naturalWidth*scale<1600) scale=Math.min(2,1600/img.naturalWidth);
+          var canvas=document.createElement('canvas');
+          canvas.width=Math.max(1,Math.round(img.naturalWidth*scale));
+          canvas.height=Math.max(1,Math.round(img.naturalHeight*scale));
+          var ctx=canvas.getContext('2d',{willReadFrequently:true});
+          ctx.fillStyle='#fff'; ctx.fillRect(0,0,canvas.width,canvas.height);
+          ctx.drawImage(img,0,0,canvas.width,canvas.height);
+          var data=ctx.getImageData(0,0,canvas.width,canvas.height), px=data.data;
+          for(var i=0;i<px.length;i+=4){
+            var g=0.299*px[i]+0.587*px[i+1]+0.114*px[i+2];
+            g=Math.max(0,Math.min(255,(g-128)*1.18+128));
+            px[i]=px[i+1]=px[i+2]=g;
+          }
+          ctx.putImageData(data,0,0);
+          URL.revokeObjectURL(url);
+          resolve(canvas);
+        }catch(e){ URL.revokeObjectURL(url); reject(e); }
+      };
+      img.onerror=function(){ URL.revokeObjectURL(url); reject(new Error('Fotku se nepodařilo otevřít. Zkus jinou fotku, ideálně JPG nebo PNG.')); };
+      img.src=url;
+    });
+  }
+  function extractPhotoText(file){
+    showPhotoPreview(file);
+    uploadStatus('Připravuju fotku '+file.name+'…');
+    return Promise.all([loadTesseract(),preparePhoto(file)]).then(function(parts){
+      uploadStatus('Čtu text z fotky '+file.name+'… Může to chvíli trvat.');
+      return parts[0].recognize(parts[1],'ces',{
+        logger:function(m){
+          if(!m||typeof m.progress!=='number') return;
+          var pct=Math.round(m.progress*100);
+          if(m.status==='recognizing text') uploadStatus('Čtu text z fotky '+file.name+'… '+pct+' %');
+          else if(m.status&&m.status.indexOf('loading')===0) uploadStatus('Načítám češtinu pro čtení fotky… '+pct+' %');
+        }
+      });
+    }).then(function(result){
+      return result&&result.data?String(result.data.text||''):'';
+    });
+  }
+
   function handleFiles(fileList){
     var files=Array.prototype.slice.call(fileList||[]);
     if(!files.length) return;
     var chain=Promise.resolve(), done=0;
     files.forEach(function(file){
       chain=chain.then(function(){
-        if(!/\.pdf$/i.test(file.name)&&file.type!=="application/pdf"){
-          showResultError(file.name,"Tohle není PDF. Fotky a skeny stránka zatím číst neumí.");
+        var isPdf=/\.pdf$/i.test(file.name)||file.type==="application/pdf";
+        var isPhoto=/^image\//.test(file.type)||/\.(jpe?g|png|webp|heic|heif)$/i.test(file.name);
+        if(!isPdf&&!isPhoto){
+          showResultError(file.name,"Tohle není PDF ani fotka. Nahraj PDF, nebo vyfoť papír.");
           return;
         }
         if(file.size>25*1024*1024){
-          showResultError(file.name,"Soubor je větší než 25 MB. Zkus menší PDF.");
+          showResultError(file.name,"Soubor je větší než 25 MB. Zkus menší soubor.");
           return;
         }
-        uploadStatus("Čtu "+file.name+"…");
-        return extractPdfText(file).then(function(text){
+        uploadStatus(isPhoto?"Čtu fotku "+file.name+"…":"Čtu "+file.name+"…");
+        return (isPhoto?extractPhotoText(file):extractPdfText(file)).then(function(text){
           if(!text||text.replace(/\s/g,"").length<60){
-            showResultError(file.name,"V PDF není text, vypadá to na sken. Ten stránka přečíst neumí. Zkus PDF z datové schránky nebo e-mailu. Nebo dluh přidej ručně.");
+            showResultError(file.name,isPhoto
+              ?"Z fotky se nepodařilo přečíst dost textu. Vyfoť papír rovně, zblízka a na dobrém světle, ať je text ostrý. Nebo dluh přidej ručně."
+              :"V PDF není text, vypadá to na sken. Vyfoť papír a nahraj ho jako fotku, nebo dluh přidej ručně.");
             return;
           }
           try{
-            showResult(file.name,analyzeText(text));
+            showResult(file.name,analyzeText(text),isPhoto?"fotka":"pdf");
           }catch(analyzeErr){
             /* PDF se otevřelo, selhalo až vyhodnocení textu — neříkej
                uživateli, že je soubor poškozený nebo chráněný heslem. */
             var detail=analyzeErr&&(analyzeErr.name||analyzeErr.message)
               ? " (Technický detail: "+String(analyzeErr.name||"chyba")+": "+String(analyzeErr.message||"").slice(0,160)+")"
               : "";
-            showResultError(file.name,"PDF se otevřelo, ale přečíst se nepovedlo. Přidej dluh ručně podle dopisu."+detail);
+            showResultError(file.name,(isPhoto?"Fotka se otevřela, ale přečíst se nepovedlo. Zkus ostřejší fotku, nebo dluh přidej ručně podle dopisu.":"PDF se otevřelo, ale přečíst se nepovedlo. Přidej dluh ručně podle dopisu.")+detail);
             return;
           }
           done++;
         }).catch(function(err){
-          var msg="PDF se nepodařilo otevřít. Může být poškozené nebo chráněné heslem. Zkus jiný soubor, nebo dluh přidej ručně.";
+          var msg=isPhoto?"Fotku se nepodařilo přečíst. Zkus ostřejší fotku rovně a na dobrém světle, nebo dluh přidej ručně.":"PDF se nepodařilo otevřít. Může být poškozené nebo chráněné heslem. Zkus jiný soubor, nebo dluh přidej ručně.";
           if(err&&err.name==="PasswordException") msg="PDF je chráněné heslem. Ulož ho bez hesla a nahraj znovu. Nebo dluh přidej ručně.";
-          else if(err&&err.message&&err.message.indexOf("Čtení PDF")===0) msg=err.message;
+          else if(err&&err.message&&(err.message.indexOf("Čtení PDF")===0||err.message.indexOf("Čtení fotky")===0||err.message.indexOf("Fotku se")===0)) msg=err.message;
           else if(err&&(err.name||err.message)) msg+=" (Technický detail: "+String(err.name||"chyba")+": "+String(err.message||"").slice(0,160)+")";
           showResultError(file.name,msg);
         });
@@ -2438,9 +2527,11 @@ img,svg,video{max-width:100%}
     });
   }
 
-  $("pdfInput").addEventListener("change",function(e){
-    handleFiles(e.target.files);
-    e.target.value="";
+  ["pdfInput","photoCameraInput","photoInput"].forEach(function(id){
+    $(id).addEventListener("change",function(e){
+      handleFiles(e.target.files);
+      e.target.value="";
+    });
   });
   var dz=$("dropzone");
   ["dragenter","dragover"].forEach(function(ev){
