@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="cs"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>Administrace — Klidník</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1611;--panel:#122019;--panel2:#16281e;--text:#f0f6f2;--muted:#a9bcb0;--accent:#22d69e;--accent-ink:#052419;--line:#2a3f34}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:radial-gradient(circle at top right,#123527,var(--bg) 55%);color:var(--text);min-height:100vh}
+main{width:min(900px,calc(100% - 32px));margin:auto;padding:34px 0 70px}a{color:#7fe7c4}h1{font-size:clamp(2rem,6vw,3.2rem);margin:.2em 0}.lead,.small{color:var(--muted);line-height:1.55}
+.card{background:rgba(18,32,25,.94);border:1px solid var(--line);border-radius:22px;padding:22px;margin:20px 0;box-shadow:0 18px 50px rgba(0,0,0,.25)}
+label{display:block;font-weight:700;margin:15px 0 7px}input{width:100%;padding:14px;border-radius:13px;border:1px solid var(--line);background:#fff;color:#10233a;font:inherit}
+button{border:0;border-radius:999px;padding:11px 17px;font:inherit;font-weight:800;cursor:pointer;background:var(--accent);color:var(--accent-ink)}button.secondary{background:#24473a;color:var(--text)}button.danger{background:transparent;color:#ffb3ae;border:1px solid #8b3a38}button:disabled{opacity:.55;cursor:wait}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.spacer{flex:1}.hidden{display:none!important}.status{margin-top:15px;color:var(--muted);line-height:1.5}.error{color:#ffb3ae}.ok{color:#9bf0ae}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:13px}.stat{background:var(--panel2);border:1px solid var(--line);border-radius:17px;padding:17px}.stat b{display:block;font-size:2rem}.stat span{color:var(--muted)}
+.feedback{background:var(--panel2);border:1px solid var(--line);border-radius:17px;padding:17px;margin:13px 0}.meta{color:var(--muted);font-size:.92rem}.message{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.55}
+.badge{display:inline-block;padding:3px 9px;border-radius:999px;background:#0d3a2a;color:#9bf0ae;font-size:.82rem;font-weight:800}
+ul{line-height:1.7}.empty{color:var(--muted);padding:20px 0}
+@media(max-width:650px){main{width:calc(100% - 20px)}.card{padding:16px}h1{font-size:2rem}}
+</style></head><body><main>
+<a href="./">← Zpět na Klidník</a><h1>Administrace Klidníku</h1>
+<p class="lead">Tady čtu zpětnou vazbu a koukám na návštěvy. Nahrané papíry lidí sem nechodí, zůstávají v jejich prohlížeči.</p>
+
+<section id="loginCard" class="card"><h2>Přihlášení</h2>
+<p class="small">Přihlas se svým účtem, stejným jako do administrace druhého webu. Prohlížeč si přihlášení pamatuje. Na cizím počítači se vždy odhlas.</p>
+<form id="loginForm"><label for="email">E-mail</label><input id="email" type="email" autocomplete="username" value="zobasek23@gmail.com" required>
+<label for="password">Heslo</label><input id="password" type="password" autocomplete="current-password" required>
+<p><button id="loginButton">Přihlásit se</button></p></form><div id="loginStatus" class="status"></div></section>
+
+<section id="admin" class="hidden">
+<div class="card"><div class="row"><div><strong id="who"></strong><div class="small">Přihlášená administrace</div></div><div class="spacer"></div>
+<button id="refresh" class="secondary">Obnovit</button><button id="logout" class="secondary">Odhlásit se</button></div>
+<div id="status" class="status"></div>
+<div class="grid" style="margin-top:18px">
+<div class="stat"><b id="statAll">–</b><span>zpětných vazeb</span></div>
+<div class="stat"><b id="statYes">–</b><span>pomohlo: ano</span></div>
+<div class="stat"><b id="statPart">–</b><span>pomohlo: částečně</span></div>
+<div class="stat"><b id="statNo">–</b><span>pomohlo: ne</span></div>
+</div></div>
+
+<div class="card"><h2>Zpětná vazba</h2>
+<p class="small">Odpovědi z Klidníku. Vidíš je jen ty, veřejně se neukazují. Jména se nesbírají.</p>
+<div id="feedbackList"></div></div>
+
+<div class="card"><h2>Návštěvy</h2>
+<p class="small">Návštěvnost počítají GoatCounter a Cloudflare, každá má vlastní přihlášení. Přímo sem čísla vložit nejdou, klikni a jsi v nich.</p>
+<p><a href="https://zobasek.goatcounter.com" target="_blank" rel="noopener">Otevřít statistiky v GoatCounter</a></p>
+<p><a href="https://dash.cloudflare.com" target="_blank" rel="noopener">Otevřít Cloudflare</a> <span class="small">(po přihlášení Observability → Analytics)</span></p>
+<p class="small">Co Cloudflare ukazuje:</p>
+<ul>
+<li>kolik lidí přišlo a kolik stránek otevřeli</li>
+<li>které stránky a sekce lidi čtou</li>
+<li>odkud přišli (zdroje návštěv)</li>
+<li>z jaké země jsou</li>
+<li>na čem web otevřeli (mobil, počítač, prohlížeč)</li>
+<li>bez cookies, takže žádná cookie lišta</li>
+</ul></div>
+
+<div class="card"><h2>Odkazy</h2>
+<p><a href="https://zobasek23.github.io/tvoje-dluhy/" target="_blank" rel="noopener">Klidník na webu</a></p>
+<p><a href="https://github.com/Zobasek23/tvoje-dluhy" target="_blank" rel="noopener">GitHub repozitář Klidníku</a></p>
+<p><a href="https://zobasek23.github.io/prehled-meho-zivota/admin.html" target="_blank" rel="noopener">Administrace druhého webu</a></p>
+<p class="small">Papíry, které lidé do Klidníku nahrají, se čtou jen v jejich prohlížeči a nikam se neposílají. Tady v administraci proto žádné nejsou a být nemají.</p>
+</div>
+</section></main>
+<script>
+(function(){'use strict';
+/* Administrace Klidníku. Čtu tu zpětnou vazbu, nic víc sem nechodí. */
+var URL='https://giijkvltxhytqowgymsw.supabase.co',KEY='sb_publishable_MODxn7ydzGo1SzZom6egxg_ZDgp0hlk',ADMIN='zobasek23@gmail.com';
+var SESSION_KEY='prehled-admin-session',session=null,token='',feedback=[],refreshTimer=null,refreshing=null;
+try{session=JSON.parse(localStorage.getItem(SESSION_KEY)||'null')}catch(e){session=null}
+if(session&&session.access_token)token=session.access_token;
+function saveSession(d){var exp=d.expires_at?d.expires_at*1000:(d.expires_in?Date.now()+d.expires_in*1000:null);
+ session={access_token:d.access_token,refresh_token:d.refresh_token||(session&&session.refresh_token)||null,expires_at:exp};
+ token=session.access_token;
+ try{localStorage.setItem(SESSION_KEY,JSON.stringify(session))}catch(e){}}
+function clearSession(){session=null;token='';try{localStorage.removeItem(SESSION_KEY)}catch(e){}if(refreshTimer)clearTimeout(refreshTimer)}
+function sessionFresh(){return !!(session&&session.access_token&&(!session.expires_at||session.expires_at>Date.now()+60000))}
+function scheduleRefresh(){if(refreshTimer)clearTimeout(refreshTimer);if(!session||!session.refresh_token)return;var delay=session.expires_at?session.expires_at-Date.now()-60000:30*60000;if(delay<5000)delay=5000;if(delay>3600000)delay=3600000;refreshTimer=setTimeout(function(){refreshSession().catch(function(){})},delay)}
+async function refreshSession(){if(refreshing)return refreshing;if(!session||!session.refresh_token)throw new Error('Relace vypršela, přihlas se prosím znovu.');
+ refreshing=(async function(){var r;try{r=await fetch(URL+'/auth/v1/token?grant_type=refresh_token',{method:'POST',headers:{apikey:KEY,'Content-Type':'application/json'},body:JSON.stringify({refresh_token:session.refresh_token}),cache:'no-store'})}catch(e){scheduleRefresh();throw new Error('Nepodařilo se obnovit přihlášení (síť). Zkus obnovit stránku.')}
+ var txt=await r.text(),d=null;try{d=txt?JSON.parse(txt):null}catch(e){}
+ if(!r.ok||!d||!d.access_token){clearSession();throw new Error('Přihlášení vypršelo, zadej prosím heslo znovu.')}
+ saveSession(d);return d})();
+ try{return await refreshing}finally{refreshing=null}}
+async function ensureFresh(){if(sessionFresh()){scheduleRefresh();return}if(session&&session.refresh_token)await refreshSession()}
+var $=function(id){return document.getElementById(id)};
+function status(t,k){$('status').textContent=t||'';$('status').className='status '+(k||'')}
+function headers(extra){var h={apikey:KEY,Authorization:'Bearer '+(token||KEY)};if(extra)for(var k in extra)h[k]=extra[k];return h}
+async function api(path,opt,retried){opt=opt||{};var o={};for(var k in opt)o[k]=opt[k];o.headers=headers(opt.headers);o.cache='no-store';var r=await fetch(URL+path,o),txt=await r.text(),data=null;try{data=txt?JSON.parse(txt):null}catch(e){}
+ if(r.status===401&&!retried&&session&&session.refresh_token&&path.indexOf('/auth/v1/token')!==0){await refreshSession();return api(path,opt,true)}
+ if(!r.ok)throw new Error((data&&(data.message||data.msg||data.error_description||data.error))||('Chyba '+r.status));return data}
+async function loadFeedback(){status('Načítám zpětnou vazbu…');
+ try{feedback=await api('/rest/v1/comments?select=id,name,message,approved,created_at&name=eq.'+encodeURIComponent('Klidník zpětná vazba')+'&order=created_at.desc');
+  render();status('Načteno.','ok')}
+ catch(e){feedback=[];render();status('Nepodařilo se načíst: '+e.message,'error')}}
+function answer(c){var m=String(c.message||'');if(/Pomohlo ti to\? Ano/.test(m))return 'yes';if(/Pomohlo ti to\? Částečně/.test(m))return 'part';if(/Pomohlo ti to\? Ne/.test(m))return 'no';return ''}
+function render(){
+ $('statAll').textContent=feedback.length;
+ $('statYes').textContent=feedback.filter(function(c){return answer(c)==='yes'}).length;
+ $('statPart').textContent=feedback.filter(function(c){return answer(c)==='part'}).length;
+ $('statNo').textContent=feedback.filter(function(c){return answer(c)==='no'}).length;
+ var box=$('feedbackList');box.textContent='';
+ if(!feedback.length){box.innerHTML='<div class="empty">Zatím žádná zpětná vazba.</div>';return}
+ feedback.forEach(function(c){var card=document.createElement('article');card.className='feedback';
+  var badge=document.createElement('span');badge.className='badge';badge.textContent='Jen pro tebe';
+  var meta=document.createElement('div');meta.className='meta';
+  meta.textContent=new Date(c.created_at).toLocaleString('cs-CZ');
+  var msg=document.createElement('p');msg.className='message';
+  msg.textContent=String(c.message||'').replace(/^\[KLIDNIK\] /,'');
+  var row=document.createElement('div');row.className='row';
+  var del=document.createElement('button');del.className='danger';del.textContent='Smazat';
+  del.onclick=function(){remove(c,del)};
+  row.append(del);card.append(badge,meta,msg,row);box.appendChild(card)});}
+async function remove(c,btn){if(!confirm('Opravdu smazat tuhle zpětnou vazbu?'))return;btn.disabled=true;status('Mažu…');
+ try{var del=await api('/rest/v1/comments?id=eq.'+encodeURIComponent(c.id),{method:'DELETE',headers:{Prefer:'return=representation'}});
+  if(!del||!del.length)throw new Error('databáze smazání nepotvrdila');
+  feedback=feedback.filter(function(x){return x.id!==c.id});render();status('Smazáno.','ok')}
+ catch(e){btn.disabled=false;status('Nepodařilo se smazat: '+e.message,'error')}}
+async function verify(){if(!token)return;try{await ensureFresh();var u=await api('/auth/v1/user');if(!u||String(u.email||'').toLowerCase()!==ADMIN){clearSession();throw new Error('Tento účet nemá oprávnění.')}$('loginCard').classList.add('hidden');$('admin').classList.remove('hidden');$('who').textContent='Přihlášený: '+u.email;scheduleRefresh();await loadFeedback()}catch(e){$('loginStatus').textContent=e.message;$('loginStatus').className='status error'}}
+$('loginForm').addEventListener('submit',async function(ev){ev.preventDefault();var btn=$('loginButton');btn.disabled=true;$('loginStatus').textContent='Přihlašuju…';
+ try{var email=$('email').value.trim().toLowerCase();if(email!==ADMIN)throw new Error('Administrace je jen pro '+ADMIN+'.');
+ var d=await api('/auth/v1/token?grant_type=password',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:email,password:$('password').value})});
+ if(!d||!d.access_token)throw new Error('Přihlášení nevrátilo relaci.');saveSession(d);$('password').value='';await verify()}
+ catch(e){$('loginStatus').textContent='Přihlášení se nepodařilo: '+e.message;$('loginStatus').className='status error'}finally{btn.disabled=false}});
+$('logout').onclick=async function(){try{await api('/auth/v1/logout',{method:'POST'})}catch(e){}clearSession();location.reload()};
+$('refresh').onclick=loadFeedback;
+document.addEventListener('visibilitychange',function(){if(!document.hidden&&token)ensureFresh().catch(function(){})});
+window.addEventListener('online',function(){if(token)ensureFresh().catch(function(){})});
+verify();
+})();
+</script></body></html>
