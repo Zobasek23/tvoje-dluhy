@@ -766,6 +766,11 @@ img,svg,video{max-width:100%}
           <li><div><strong>Na schůzku přijde s přehledem.</strong><p>Stáhne si seznam, rozpočet a plán prvních 14 dní, nebo vám pošle připravený e-mail ze svojí schránky.</p></div></li>
           <li><div><strong>Nic to neslibuje.</strong><p>Není to poradna ani právní pomoc. Částky si klient ověří u věřitelů.</p></div></li>
         </ol>
+        <h3 style="margin-top:22px">Text ke sdílení</h3>
+        <p style="color:var(--muted)">Můžete ho zkopírovat na web, do letáku nebo klientovi do zprávy.</p>
+        <textarea id="shareText" readonly rows="5" style="width:100%;margin-top:8px">Klidník je bezplatná stránka, kde si srovnáte dluhy na jedno místo. Můžete nahrát PDF nebo fotku dopisu od exekutora, částky se vytáhnou do seznamu. Papíry zůstávají jen ve vašem prohlížeči, nikam se neposílají. Klidník připraví přehled a e-mail do dluhové poradny. Nenahrazuje poradenství, částky si ověřte u věřitele. https://zobasek23.github.io/tvoje-dluhy/</textarea>
+        <div class="form-actions"><button class="btn" type="button" id="copyShare">Kopírovat text</button></div>
+        <p class="feedback-status" id="copyShareStatus" role="status" aria-live="polite"></p>
         <p style="margin:16px 0 0;color:var(--muted)">Když na stránce něco chybí nebo mate, napište mi na <a href="mailto:zobasek23@gmail.com?subject=Klidn%C3%ADk%20%E2%80%94%20poradna">zobasek23@gmail.com</a>. Upravím to. zobasek</p>
       </div>
     </div>
@@ -817,7 +822,7 @@ img,svg,video{max-width:100%}
       <p>Klidník je zdarma. Pomáhá srovnat dluhy na jedno místo a najít další krok.</p>
       <p>Není to právní ani dluhové poradenství. Když si nejsi jistý, zajdi do dluhové poradny, jsou zdarma. Částky a termíny si vždy ověř u věřitele nebo exekutora.</p>
       <p>Papíry, které sem nahraješ, zůstávají ve tvém prohlížeči. PDF ani fotky se nikam neposílají, ani mně. Text z nich čte tvůj prohlížeč a po zavření stránky je pryč.</p>
-      <p>Do databáze jde jen zpětná vazba, kterou sám odešleš. Ukládá se bez jména a veřejně se neukazuje. Návštěvy stránky mi anonymně počítá GoatCounter.</p>
+      <p>Do databáze jde jen zpětná vazba, kterou sám odešleš. Ukládá se bez jména a veřejně se neukazuje. Návštěvy stránky mi anonymně počítá GoatCounter a Cloudflare, bez cookies.</p>
       <p>Za správnost údajů, které sem napíšeš, odpovídáš ty. Klidník se může splést, proto si výsledek zkontroluj. Za škodu z použití Klidníku neodpovídám.</p>
       <p>Když ti něco nesedí, napiš mi na <a href="mailto:zobasek23@gmail.com">zobasek23@gmail.com</a>.</p>
     </div>
@@ -827,7 +832,7 @@ img,svg,video{max-width:100%}
 <footer>
   <div class="wrap">
     <p><strong>Klidník</strong> — Dluhy pohromadě. Další krok jasně. Stránka je pořád ve výstavbě a může se splést. Není to právní ani finanční poradenství. Částky a termíny si ověř u věřitele nebo exekutora.</p>
-    <p>Naposledy aktualizováno <time datetime="2026-12-30">30. 12. 2026</time>.</p>
+    <p>Naposledy aktualizováno <time datetime="2027-01-01">1. 1. 2027</time>.</p>
     <p><strong>Soukromí:</strong> GoatCounter a Cloudflare mi anonymně počítají návštěvy stránky. Seznam dluhů, PDF ani fotky se nikam neposílají. U zpětné vazby se ukládá jen vybraná odpověď, text a čas odeslání do databáze Supabase; jméno se nesbírá a odpověď se veřejně neukazuje.</p>
     <p><a href="#podminky">Podmínky použití a soukromí</a></p>
     <p>zobasek</p>
@@ -2877,5 +2882,13 @@ form.addEventListener('submit',function(e){
 <script data-goatcounter="https://zobasek.goatcounter.com/count"
         async src="https://gc.zgo.at/count.js"></script>
 <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "eb7a78a665cc4e1b9f89c52ba1684c22"}'></script>
+<script>
+document.getElementById('copyShare').addEventListener('click',function(){
+  var t=document.getElementById('shareText');t.select();
+  var done=function(){document.getElementById('copyShareStatus').textContent='Zkopírováno.'};
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t.value).then(done,function(){document.execCommand('copy');done()})}
+  else{document.execCommand('copy');done()}
+});
+</script>
 </body>
 </html>
