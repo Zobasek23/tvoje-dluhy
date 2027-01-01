@@ -42,6 +42,9 @@ ul{line-height:1.7}.empty{color:var(--muted);padding:20px 0}
 <div class="card"><h2>Návštěvy</h2>
 <p class="small">Návštěvnost počítají GoatCounter a Cloudflare, každá má vlastní přihlášení. Přímo sem čísla vložit nejdou, klikni a jsi v nich.</p>
 <p><a href="https://zobasek.goatcounter.com" target="_blank" rel="noopener">Otevřít statistiky v GoatCounter</a></p>
+<p id="gcStatus" class="status"></p>
+<p><button id="gcToggle" class="secondary" type="button"></button></p>
+<p class="small">Po přihlášení do administrace se tento prohlížeč do statistik nepočítá. Na jiném zařízení nebo v jiném prohlížeči (třeba v mobilu) je potřeba to zapnout zvlášť tady v administraci. Ostatních návštěvníků se to netýká, ti se počítají dál.</p>
 <p><a href="https://dash.cloudflare.com" target="_blank" rel="noopener">Otevřít Cloudflare</a> <span class="small">(po přihlášení Observability → Analytics)</span></p>
 <p class="small">Co Cloudflare ukazuje:</p>
 <ul>
@@ -114,7 +117,11 @@ async function remove(c,btn){if(!confirm('Opravdu smazat tuhle zpětnou vazbu?')
   if(!del||!del.length)throw new Error('databáze smazání nepotvrdila');
   feedback=feedback.filter(function(x){return x.id!==c.id});render();status('Smazáno.','ok')}
  catch(e){btn.disabled=false;status('Nepodařilo se smazat: '+e.message,'error')}}
-async function verify(){if(!token)return;try{await ensureFresh();var u=await api('/auth/v1/user');if(!u||String(u.email||'').toLowerCase()!==ADMIN){clearSession();throw new Error('Tento účet nemá oprávnění.')}$('loginCard').classList.add('hidden');$('admin').classList.remove('hidden');$('who').textContent='Přihlášený: '+u.email;scheduleRefresh();await loadFeedback()}catch(e){$('loginStatus').textContent=e.message;$('loginStatus').className='status error'}}
+function gcExcluded(){try{return localStorage.getItem('skipgc')==='t'}catch(e){return false}}
+function renderGc(){var off=gcExcluded();$('gcStatus').textContent=off?'GoatCounter: tento prohlížeč se do statistik nepočítá.':'GoatCounter: tento prohlížeč se do statistik počítá.';$('gcStatus').className='status '+(off?'ok':'error');$('gcToggle').textContent=off?'Znovu počítat tento prohlížeč':'Nepočítat tento prohlížeč'}
+function excludeOwnVisits(){try{localStorage.setItem('skipgc','t')}catch(e){}renderGc()}
+$('gcToggle').onclick=function(){try{if(gcExcluded())localStorage.removeItem('skipgc');else localStorage.setItem('skipgc','t')}catch(e){}renderGc()};
+async function verify(){if(!token)return;try{await ensureFresh();var u=await api('/auth/v1/user');if(!u||String(u.email||'').toLowerCase()!==ADMIN){clearSession();throw new Error('Tento účet nemá oprávnění.')}$('loginCard').classList.add('hidden');$('admin').classList.remove('hidden');$('who').textContent='Přihlášený: '+u.email;excludeOwnVisits();scheduleRefresh();await loadFeedback()}catch(e){$('loginStatus').textContent=e.message;$('loginStatus').className='status error'}}
 $('loginForm').addEventListener('submit',async function(ev){ev.preventDefault();var btn=$('loginButton');btn.disabled=true;$('loginStatus').textContent='Přihlašuju…';
  try{var email=$('email').value.trim().toLowerCase();if(email!==ADMIN)throw new Error('Administrace je jen pro '+ADMIN+'.');
  var d=await api('/auth/v1/token?grant_type=password',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:email,password:$('password').value})});
