@@ -1392,7 +1392,9 @@ img,svg,video{max-width:100%}
       if(/vymáhan/.test(ctx)) score+=5;
       if(/výše (dluhu|pohledávky)|dlužná částka|dlužné|nedoplatek/.test(ctx)) score+=5;
       if(/uhradit|zaplatit|pohledávk/.test(ctx)) score+=3;
-      if(/jistina/.test(ctx)) score-=2;
+      var isRemaining=/zbývá (doplatit|uhradit|zaplatit)|zbývající (dluh|částka)|zůstatek/.test(ctx);
+      if(isRemaining) score+=6;
+      if(!isRemaining&&/jistina/.test(ctx)) score-=2;
       if(/pokut/.test(ctx)) score+=2;
       if(/náklad/.test(ctx)) score-=1;
       if(!isTotal&&/úrok|penále/.test(ctx)) score-=2;
