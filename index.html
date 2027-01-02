@@ -315,6 +315,20 @@ img,svg,video{max-width:100%}
   .stats{grid-template-columns:1fr}
   h1{font-size:2.15rem}
 }
+
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:20px 0;text-align:center}
+.step{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px 8px}
+.step .ico{font-size:2rem;line-height:1}
+.step p{margin:8px 0 0;font-weight:600}
+.btn-start{display:block;text-align:center;font-size:1.15rem;padding:16px}
+details.fold{border:1px solid var(--line);border-radius:16px;padding:4px 18px;background:var(--surface)}
+details.fold>summary{cursor:pointer;font-size:1.35rem;font-weight:800;padding:14px 0;list-style:none}
+details.fold>summary::-webkit-details-marker{display:none}
+details.fold>summary::after{content:" ▸";color:var(--muted)}
+details.fold[open]>summary::after{content:" ▾"}
+.rules{list-style:none;padding:0;margin:0 0 16px;display:grid;gap:10px}
+.rules li{font-size:1.05rem}
+@media(max-width:560px){.steps{grid-template-columns:1fr 1fr 1fr;gap:6px}.step{padding:12px 4px}.step p{font-size:.9rem}}
 </style>
 </head>
 <body>
@@ -322,15 +336,10 @@ img,svg,video{max-width:100%}
   <div class="wrap top-in">
     <a class="brand" href="#top" aria-label="Klidník">Klidník</a>
     <nav aria-label="Hlavní">
-      <a href="#prehled">Seznam dluhů</a>
-      <a href="#co-dal">E-mail do poradny</a>
-      <a href="#balicek">Přehled a plán</a>
-      <a href="#kde-hledat">Kde hledat dluhy</a>
-      <a href="#pomoc">Pomoc zdarma</a>
-      <a href="#pro-poradny">Pro poradny</a>
-      <a href="#zpetna-vazba">Zpětná vazba</a>
-      <a href="#autor">Autor</a>
-      <a href="#podminky">Podmínky</a>
+      <a href="#prehled">Dluhy</a>
+      <a href="#co-dal">Poradna</a>
+      <a href="#pomoc">Pomoc</a>
+      <a href="#podminky">Pravidla</a>
     </nav>
   </div>
 </header>
@@ -339,25 +348,14 @@ img,svg,video{max-width:100%}
   <div class="wrap hero">
     <div class="hero-grid">
       <div>
-        <h1>Klidník</h1>
-        <p class="subtitle">Dluhy pohromadě. Další krok jasně.</p>
-        <div class="intro">
-          <p>Ahoj, jsem <strong>zobasek</strong>. Sám dluhy řeším, tak jsem si udělal Klidníka.</p>
-          <p>Napiš sem, komu dlužíš a kolik. Nebo nahraj PDF, případně vyfoť dopis od exekutora. Vytáhnu z něj částky do jednoho seznamu.</p>
-          <p>Seznam pak pošli do dluhové poradny. E-mail ti připravím tady, odešleš ho sám. <strong>Celý Klidník je zdarma.</strong></p>
+        <h1>Dluhy pohromadě.<br>Další krok jasně.</h1>
+        <p class="subtitle">Zdarma. Papíry zůstávají jen v tvém prohlížeči.</p>
+        <div class="steps">
+          <div class="step"><div class="ico">📄</div><p>1. Nahraj papír</p></div>
+          <div class="step"><div class="ico">📋</div><p>2. Uvidíš seznam</p></div>
+          <div class="step"><div class="ico">✉️</div><p>3. Pošli do poradny</p></div>
         </div>
-        <div class="cta-row">
-          <a class="btn btn-primary" href="#nahrat-pdf">Nahrát PDF nebo fotku</a>
-          <a class="btn" href="#prehled">Napsat dluhy ručně</a>
-          <a class="btn" href="#kde-hledat">Nevím, komu dlužím</a>
-        </div>
-        <div class="note-box">
-          <p><strong>Předem:</strong> nejsem právník ani poradna. PDF i fotka se čtou jen v tvém prohlížeči, nikam se neposílají. Všechny dluhy tu nenajdeš, takové místo není. Částky si ověř u věřitele nebo exekutora.</p>
-        </div>
-        <div class="muj-web">
-          <p><strong>Jsem Zbyněk.</strong> Svůj příběh píšu na Přehled mého života.</p>
-          <a class="btn" href="https://zobasek23.github.io/prehled-meho-zivota/">Přečíst můj příběh</a>
-        </div>
+        <a class="btn btn-primary btn-start" href="#nahrat-pdf">Začít</a>
       </div>
       <aside class="summary" aria-label="Souhrn seznamu">
         <div class="label">Celkem v seznamu</div>
@@ -596,7 +594,7 @@ img,svg,video{max-width:100%}
 
   <section id="balicek" aria-label="Přehled a plán zdarma">
     <div class="wrap">
-      <h2>Přehled a plán</h2>
+      <details class="fold"><summary>Přehled a plán</summary>
       <p class="section-lead">Tady si poskládáš přehled pro poradnu, dopis, rozpočet a plán na prvních 14 dní.</p>
 
       <div class="package-grid">
@@ -672,12 +670,13 @@ img,svg,video{max-width:100%}
         <p class="privacy">Přehled se skládá jen v tvém prohlížeči ze seznamu výše. Nikam se neposílá a nikde se neukládá. Když stránku zavřeš, stáhni si ho předem.</p>
         <p class="privacy">Pomohl ti Klidník, nebo v něm něco chybí? Napiš mi na <a href="mailto:zobasek23@gmail.com?subject=Klidn%C3%ADk%20%E2%80%94%20bal%C3%AD%C4%8Dek">zobasek23@gmail.com</a>. zobasek</p>
       </div>
+    </details>
     </div>
   </section>
 
   <section id="kde-hledat">
     <div class="wrap">
-      <h2>Nevíš, komu všemu dlužíš?</h2>
+      <details class="fold"><summary>Kde hledat dluhy</summary>
       <p class="section-lead">Projdi tahle místa. Co najdeš, přidej sem. Jeden výpis ti všechno neukáže.</p>
       <div class="grid">
         <article class="source">
@@ -708,34 +707,7 @@ img,svg,video{max-width:100%}
           <p>Dopravní podniky, města, energie, operátoři, pronajímatelé. Tyhle dluhy v žádném registru nejsou. Zjistíš je jen dotazem přímo u nich.</p>
         </article>
       </div>
-    </div>
-  </section>
-
-  <section id="jak-to-funguje">
-    <div class="wrap">
-      <h2>Co umí a co ne</h2>
-      
-      <div class="split">
-        <div class="card">
-          <h3>Co umí</h3>
-          <ul>
-            <li><strong>Přečíst PDF nebo fotku papíru</strong>, které nahraješ, a vytáhnout z nich věřitele, částku a termín.</li>
-            <li><strong>Sečíst seznam</strong> a ukázat, co je po splatnosti.</li>
-            <li><strong>Připravit e-mail</strong> do poradny a seznam ke stažení.</li>
-            <li><strong>Poskládat přehled a plán</strong> na prvních 14 dní.</li>
-          </ul>
-        </div>
-        <div class="card">
-          <h3>Co neumí</h3>
-          <ul>
-            <li><strong>Najít všechny tvoje dluhy.</strong> Jedna databáze všech dluhů neexistuje. Každý věřitel si vede svoje.</li>
-            <li><strong>Vidět soukromé půjčky</strong> od lidí a firem mimo registry.</li>
-            <li><strong>Říct přesnou částku.</strong> Úroky a náklady běží dál. Konečné číslo zná jen věřitel nebo exekutor.</li>
-            <li><strong>Přečíst každou fotku bez chyby.</strong> Rozmazaný, tmavý nebo křivý papír může přečíst špatně. Údaje si vždy zkontroluj.</li>
-            <li><strong>Rozhodnout za tebe.</strong> E-mail ani dopis sama nepošle. Odesíláš je ty.</li>
-          </ul>
-        </div>
-      </div>
+    </details>
     </div>
   </section>
 
@@ -758,8 +730,8 @@ img,svg,video{max-width:100%}
 
   <section id="pro-poradny" aria-label="Pro poradny a sociální pracovníky">
     <div class="wrap">
+      <details class="fold"><summary>Pro poradny a sociální pracovníky</summary>
       <div class="next">
-        <h2>Pro poradny a sociální pracovníky</h2>
         <p style="margin:0;color:var(--muted)">Aby klient nepřišel na první schůzku s krabicí papírů. Projděte Klidník spolu, nebo mu ho dejte před schůzkou domů.</p>
         <ol>
           <li><div><strong>Seznam vznikne u klienta.</strong><p>PDF, fotky i seznam zůstávají v jeho prohlížeči. Nikam se neposílají.</p></div></li>
@@ -768,13 +740,14 @@ img,svg,video{max-width:100%}
         </ol>
         <p style="margin:16px 0 0;color:var(--muted)">Když na stránce něco chybí nebo mate, napište mi na <a href="mailto:zobasek23@gmail.com?subject=Klidn%C3%ADk%20%E2%80%94%20poradna">zobasek23@gmail.com</a>. Upravím to. zobasek</p>
       </div>
+    </details>
     </div>
   </section>
 
   <section id="zpetna-vazba" aria-label="Zpětná vazba">
     <div class="wrap">
+      <details class="fold"><summary>Zpětná vazba</summary>
       <form class="feedback-card" id="feedbackForm" novalidate>
-        <h2>Pomohl ti Klidník?</h2>
         <p class="lead">Napiš mi to normálně. Jméno psát nemusíš, odpověď se nikde neukáže.</p>
         <fieldset style="border:0;margin:18px 0 0;padding:0">
           <legend style="font-weight:700;font-size:.93rem;padding:0">Pomohlo ti to?</legend>
@@ -793,14 +766,15 @@ img,svg,video{max-width:100%}
         </div>
         <p class="feedback-status" id="feedbackStatus" role="status" aria-live="polite"></p>
       </form>
+    </details>
     </div>
   </section>
 
   <section id="autor" aria-label="Autor">
     <div class="wrap">
+      <details class="fold"><summary>Kdo to udělal</summary>
       <div class="author">
         <div>
-          <h2>Kdo to udělal</h2>
           <p>Dělám to já. Sám mám dluhy. Vím, jaký je to chaos, když nevíš, co řešit první.</p>
           <p style="margin-top:8px">Když najdeš chybu, nebo máš nápad, napiš mi.</p>
           <p style="margin-top:8px">Můj příběh najdeš na webu <a href="https://zobasek23.github.io/prehled-meho-zivota/">Přehled mého života</a>.</p>
@@ -808,33 +782,42 @@ img,svg,video{max-width:100%}
         </div>
         <a class="btn btn-primary" href="mailto:zobasek23@gmail.com">zobasek23@gmail.com</a>
       </div>
+    </details>
     </div>
   </section>
 
-  <section id="podminky" aria-label="Podmínky použití a soukromí">
+  <section id="podminky" aria-label="Pravidla Klidníku">
     <div class="wrap">
-      <h2>Podmínky použití a soukromí</h2>
-      <p>Klidník je zdarma. Pomáhá srovnat dluhy na jedno místo a najít další krok.</p>
-      <p>Není to právní ani dluhové poradenství. Když si nejsi jistý, zajdi do dluhové poradny, jsou zdarma. Částky a termíny si vždy ověř u věřitele nebo exekutora.</p>
-      <p>Papíry, které sem nahraješ, zůstávají ve tvém prohlížeči. PDF ani fotky se nikam neposílají, ani mně. Text z nich čte tvůj prohlížeč a po zavření stránky je pryč.</p>
-      <p>Do databáze jde jen zpětná vazba, kterou sám odešleš. Ukládá se bez jména a veřejně se neukazuje. Návštěvy stránky mi anonymně počítá GoatCounter.</p>
-      <p>Za správnost údajů, které sem napíšeš, odpovídáš ty. Klidník se může splést, proto si výsledek zkontroluj. Za škodu z použití Klidníku neodpovídám.</p>
-      <p>Když ti něco nesedí, napiš mi na <a href="mailto:zobasek23@gmail.com">zobasek23@gmail.com</a>.</p>
+      <details class="fold"><summary>Pravidla Klidníku</summary>
+      <ul class="rules">
+        <li>✅ Klidník je <strong>zdarma</strong>. Nic neplatíš a nikam se neregistruješ.</li>
+        <li>🔒 Tvoje papíry zůstávají <strong>jen v tvém prohlížeči</strong>. Nikam se neposílají, ani mně.</li>
+        <li>⚠️ Nejsem právník ani poradna. Klidník jen srovná dluhy na jedno místo.</li>
+        <li>🔍 Částky si ověř u věřitele nebo exekutora. Klidník se může splést, hlavně u rozmazané fotky.</li>
+        <li>🤝 Co s dluhy dál, rozhoduješ ty a poradna. Poradny pomáhají zdarma.</li>
+        <li>💬 Když mi pošleš zpětnou vazbu, uloží se bez jména a nikde se neukáže.</li>
+        <li>📊 Návštěvy stránky anonymně počítá GoatCounter a Cloudflare. Jména ani dluhy nevidí.</li>
+        <li>✉️ Něco nesedí? Napiš mi na <a href="mailto:zobasek23@gmail.com">zobasek23@gmail.com</a>.</li>
+      </ul>
+      </details>
     </div>
   </section>
 </main>
 
 <footer>
   <div class="wrap">
-    <p><strong>Klidník</strong> — Dluhy pohromadě. Další krok jasně. Stránka je pořád ve výstavbě a může se splést. Není to právní ani finanční poradenství. Částky a termíny si ověř u věřitele nebo exekutora.</p>
-    <p>Naposledy aktualizováno <time datetime="2026-12-30">30. 12. 2026</time>.</p>
-    <p><strong>Soukromí:</strong> GoatCounter a Cloudflare mi anonymně počítají návštěvy stránky. Seznam dluhů, PDF ani fotky se nikam neposílají. U zpětné vazby se ukládá jen vybraná odpověď, text a čas odeslání do databáze Supabase; jméno se nesbírá a odpověď se veřejně neukazuje.</p>
-    <p><a href="#podminky">Podmínky použití a soukromí</a></p>
-    <p><a href="admin.html" style="color:inherit;text-decoration:none">zobasek</a></p>
+    <p><strong>Klidník</strong> je zdarma a není to právní pomoc. Papíry se nikam neposílají. <a href="#podminky">Pravidla Klidníku</a></p>
+    <p>Naposledy aktualizováno <time datetime="2027-01-02">2. 1. 2027</time>. <a href="admin.html" style="color:inherit;text-decoration:none">zobasek</a></p>
   </div>
 </footer>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+(function(){function openHash(){var id=location.hash.slice(1);if(!id)return;var el=document.getElementById(id);if(!el)return;var d=el.querySelector("details.fold");if(d)d.open=true;if(el.tagName==="DETAILS")el.open=true;}
+window.addEventListener("hashchange",openHash);openHash();
+document.querySelectorAll('a[href^="#"]').forEach(function(a){a.addEventListener("click",function(){setTimeout(openHash,50);});});})();
+</script>
+
 
 
 <!-- pdf.js 3.11.174 (Apache-2.0, Mozilla) je uložené přímo u stránky
